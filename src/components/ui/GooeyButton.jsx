@@ -1,45 +1,71 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import styles from './GooeyButton.module.css';
 
+/**
+ * Clean, high-contrast button component (keeps legacy GooeyButton export & props API
+ * across all subpages while removing distracting SVG metaball distortion).
+ */
 const GooeyButton = ({
   children,
   href,
   onClick,
   variant = 'primary',
-  size = 'default',
   className = '',
   target,
   rel,
-  ...props
+  title,
+  type = 'button',
 }) => {
+  const variantClass =
+    variant === 'primary'
+      ? styles.primary
+      : variant === 'ghost'
+        ? styles.ghost
+        : styles.outline;
+
+  const combinedClass = `${styles.button} ${variantClass} ${className}`.trim();
+
   const content = (
-    <span className={`${styles.wrapper} ${styles[variant]} ${styles[size]}`}>
-      <span className={styles.text}>{children}</span>
-      <span className={styles.circle}>
-        <svg width="12" height="12" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
-        </svg>
-      </span>
-    </span>
+    <>
+      <span>{children}</span>
+      <ArrowRight className={styles.arrow} size={17} strokeWidth={2.2} aria-hidden="true" />
+    </>
   );
 
   if (href) {
+    const isExternal =
+      href.startsWith('http://') ||
+      href.startsWith('https://') ||
+      href.startsWith('tel:') ||
+      href.startsWith('mailto:');
+
+    const isHashOnSamePage = href.startsWith('#');
+
+    if (isExternal || target === '_blank' || isHashOnSamePage) {
+      return (
+        <a
+          href={href}
+          className={combinedClass}
+          onClick={onClick}
+          target={target}
+          rel={target === '_blank' ? rel || 'noopener noreferrer' : rel}
+          title={title}
+        >
+          {content}
+        </a>
+      );
+    }
+
     return (
-      <a
-        href={href}
-        className={`${styles.btn} ${className}`}
-        onClick={onClick}
-        target={target}
-        rel={rel}
-        {...props}
-      >
+      <Link to={href} className={combinedClass} onClick={onClick} title={title}>
         {content}
-      </a>
+      </Link>
     );
   }
 
   return (
-    <button className={`${styles.btn} ${className}`} onClick={onClick} {...props}>
+    <button type={type} className={combinedClass} onClick={onClick} title={title}>
       {content}
     </button>
   );

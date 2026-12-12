@@ -1,117 +1,138 @@
 import { useState, useMemo } from 'react';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import SectionSubtitle from './ui/SectionSubtitle';
 import GooeyButton from './ui/GooeyButton';
 import styles from './CommissionCalculator.module.css';
 
 const CommissionCalculator = () => {
-  const revealRef = useScrollReveal();
-  const [bookings, setBookings] = useState(30);
-  const [bookingValue, setBookingValue] = useState(1500);
+  const [bookings, setBookings] = useState(15);
+  const [bookingValue, setBookingValue] = useState(1400);
   const [commission, setCommission] = useState(15);
+  const [directShare, setDirectShare] = useState(40);
 
-  const { monthlyCommission, yearlyCommission } = useMemo(() => {
+  const { monthlyOtaPaid, yearlyOtaPaid, monthlySaved, yearlySaved } = useMemo(() => {
     const monthlyRevenue = bookings * bookingValue;
-    const monthlyCom = monthlyRevenue * (commission / 100);
-    const yearlyCom = monthlyCom * 12;
+    const monthlyOta = monthlyRevenue * (commission / 100);
+    const savedPerMonth = monthlyOta * (directShare / 100);
     return {
-      monthlyCommission: monthlyCom,
-      yearlyCommission: yearlyCom
+      monthlyOtaPaid: monthlyOta,
+      yearlyOtaPaid: monthlyOta * 12,
+      monthlySaved: savedPerMonth,
+      yearlySaved: savedPerMonth * 12,
     };
-  }, [bookings, bookingValue, commission]);
+  }, [bookings, bookingValue, commission, directShare]);
 
-  const formatCurrency = (value) => {
-    return new Intl.NumberFormat('pl-PL', {
+  const formatCurrency = (value) =>
+    new Intl.NumberFormat('pl-PL', {
       style: 'currency',
       currency: 'PLN',
-      maximumFractionDigits: 0
+      maximumFractionDigits: 0,
     }).format(value);
-  };
 
   return (
-    <section className={`section ${styles.calculatorSection}`} ref={revealRef}>
-      <div className={`container ${styles.container}`}>
+    <section className={`section ${styles.section}`} id="kalkulator">
+      <div className="container">
         <div className={styles.header}>
-          <h2 className={`heading-lg ${styles.title} reveal fade-in`}>
-            Ile tracisz na <strong>prowizjach portali?</strong>
+          <SectionSubtitle>Prosta kalkulacja</SectionSubtitle>
+          <h2 className={`heading-lg ${styles.title}`}>
+            Policz, ile zostaje u Ciebie, gdy część gości rezerwuje przez własną stronę
           </h2>
-          <p className={`text-lg ${styles.subtitle} reveal fade-in delay-100`}>
-            Sprawdź, ile pieniędzy mógłbyś zaoszczędzić i reinwestować we własny biznes, gdybyś pozyskiwał rezerwacje bezpośrednio z własnej strony.
+          <p className={styles.subtitle}>
+            Nie musisz rezygnować z Booking.com ani Airbnb. Wystarczy przenieść część rezerwacji (np. stałych
+            gości i osoby szukające Cię w Google) na własny formularz.
           </p>
         </div>
 
-        <div className={`${styles.calculatorBox} reveal fade-in delay-200`}>
+        <div className={styles.calculatorBox}>
           <div className={styles.controlsPanel}>
             <div className={styles.controlGroup}>
               <div className={styles.labelRow}>
-                <label htmlFor="bookings">Liczba rezerwacji w miesiącu</label>
+                <label htmlFor="bookings">Liczba rezerwacji z portali miesięcznie</label>
                 <span className={styles.valueDisplay}>{bookings}</span>
               </div>
-              <input 
-                type="range" 
-                id="bookings" 
-                min="1" 
-                max="500" 
-                value={bookings} 
+              <input
+                type="range"
+                id="bookings"
+                min="3"
+                max="120"
+                value={bookings}
                 onChange={(e) => setBookings(Number(e.target.value))}
                 className={styles.rangeSlider}
-                style={{ '--progress': `${((bookings - 1) / (500 - 1)) * 100}%` }}
               />
             </div>
 
             <div className={styles.controlGroup}>
               <div className={styles.labelRow}>
-                <label htmlFor="bookingValue">Średnia wartość rezerwacji</label>
+                <label htmlFor="bookingValue">Średnia wartość jednego pobytu</label>
                 <span className={styles.valueDisplay}>{formatCurrency(bookingValue)}</span>
               </div>
-              <input 
-                type="range" 
-                id="bookingValue" 
-                min="100" 
-                max="5000" 
-                step="50"
-                value={bookingValue} 
+              <input
+                type="range"
+                id="bookingValue"
+                min="400"
+                max="4000"
+                step="100"
+                value={bookingValue}
                 onChange={(e) => setBookingValue(Number(e.target.value))}
                 className={styles.rangeSlider}
-                style={{ '--progress': `${((bookingValue - 100) / (5000 - 100)) * 100}%` }}
               />
             </div>
 
             <div className={styles.controlGroup}>
               <div className={styles.labelRow}>
-                <label htmlFor="commission">Średnia prowizja (OTA)</label>
+                <label htmlFor="commission">Prowizja portalu (Booking / Airbnb)</label>
                 <span className={styles.valueDisplay}>{commission}%</span>
               </div>
-              <input 
-                type="range" 
-                id="commission" 
-                min="10" 
-                max="25" 
+              <input
+                type="range"
+                id="commission"
+                min="12"
+                max="22"
                 step="1"
-                value={commission} 
+                value={commission}
                 onChange={(e) => setCommission(Number(e.target.value))}
                 className={styles.rangeSlider}
-                style={{ '--progress': `${((commission - 10) / (25 - 10)) * 100}%` }}
+              />
+            </div>
+
+            <div className={styles.controlGroup}>
+              <div className={styles.labelRow}>
+                <label htmlFor="directShare">Ile % rezerwacji przeniesiesz na własną stronę?</label>
+                <span className={styles.valueDisplay}>{directShare}%</span>
+              </div>
+              <input
+                type="range"
+                id="directShare"
+                min="20"
+                max="80"
+                step="5"
+                value={directShare}
+                onChange={(e) => setDirectShare(Number(e.target.value))}
+                className={styles.rangeSlider}
               />
             </div>
           </div>
 
           <div className={styles.resultsPanel}>
-            <div className={styles.resultItem}>
-              <span className={styles.resultLabel}>Oddajesz portalom miesięcznie:</span>
-              <span className={styles.resultValue}>{formatCurrency(monthlyCommission)}</span>
+            <div className={styles.otaRow}>
+              <span>Obecnie oddajesz portalom rocznie:</span>
+              <strong>{formatCurrency(yearlyOtaPaid)}</strong>
+              <small>({formatCurrency(monthlyOtaPaid)} miesięcznie)</small>
             </div>
-            
-            <div className={styles.divider}></div>
 
-            <div className={styles.resultItemHighlight}>
-              <span className={styles.resultLabelHighlight}>Rocznie tracisz zysku nawet:</span>
-              <span className={styles.resultValueHighlight}>{formatCurrency(yearlyCommission)}</span>
-              <p className={styles.resultNote}>To budżet, za który dawno zbudowałbyś świetną stronę, a resztę zatrzymał w kieszeni!</p>
+            <div className={styles.savingsCard}>
+              <span className={styles.savingsLabel}>
+                Zostaje w Twojej kieszeni (przy {directShare}% rezerwacji ze strony):
+              </span>
+              <strong className={styles.savingsBig}>{formatCurrency(yearlySaved)} / rok</strong>
+              <p className={styles.savingsSub}>
+                To średnio <strong>{formatCurrency(monthlySaved)} miesięcznie</strong> więcej zysku.
+                Pakiet Start iCal (130 zł/msc) zwraca się już przy 1 bezpośredniej rezerwacji w miesiącu.
+              </p>
             </div>
-            
-            <div className={styles.ctaWrapper}>
-              <GooeyButton href="/#kontakt" variant="primary">Przestań przepłacać</GooeyButton>
-            </div>
+
+            <GooeyButton href="/#kontakt" variant="primary" className={styles.ctaFull}>
+              Poproś o wycenę dla swojego obiektu
+            </GooeyButton>
           </div>
         </div>
       </div>

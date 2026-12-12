@@ -1,20 +1,16 @@
 import { Helmet } from 'react-helmet-async';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import TopBar from './components/TopBar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import AboutMe from './components/AboutMe';
-import Services from './components/Services';
-import Pricing from './components/Pricing';
-import RotatingProcess from './components/RotatingProcess';
-import SelectedArticles from './components/SelectedArticles';
-import Portfolio from './components/Portfolio';
 import Partners from './components/Partners';
 import WhyMe from './components/WhyMe';
-import FAQ from './components/FAQ';
 import SystemProcess from './components/SystemProcess';
-
+import Portfolio from './components/Portfolio';
 import CommissionCalculator from './components/CommissionCalculator';
+import Pricing from './components/Pricing';
+import SelectedArticles from './components/SelectedArticles';
+import FAQ from './components/FAQ';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
 import CookieBanner from './components/CookieBanner';
@@ -30,37 +26,27 @@ import DemoPage from './pages/DemoPage';
 import CampaignPage from './pages/CampaignPage';
 import ScrollToTop from './components/ScrollToTop';
 
-const GooeyFilter = () => (
-  <svg style={{ visibility: 'hidden', position: 'absolute' }} width="0" height="0" xmlns="http://www.w3.org/2000/svg" version="1.1">
-    <defs>
-      <filter id="buttonFilter">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
-        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
-        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-      </filter>
-    </defs>
-  </svg>
-);
-
 const Home = () => (
   <>
     <Helmet>
-      <title>Strony dla pensjonatów i willi | Rezerwacje bezpośrednie</title>
-      <meta name="description" content="Buduję strony dla pensjonatów, domków i willi z systemem rezerwacji bez prowizji. Zwiększ rezerwacje bezpośrednie w Zakopanem i Szczyrku." />
+      <title>BroSystems — System rezerwacji i strony dla obiektów noclegowych</title>
+      <meta
+        name="description"
+        content="Przyjmuj rezerwacje ze swojej strony bez oddawania 15–18% portalom. Jeden terminarz zsynchronizowany z Booking.com, Airbnb i Nocowanie.pl, płatności BLIK i karta meldunkowa online. Pakiet Start iCal od 130 zł/msc."
+      />
       <link rel="canonical" href="https://brosystems.pl/" />
     </Helmet>
     <TopBar />
     <Navbar />
     <main>
       <Hero />
-      <CommissionCalculator />
+      <Partners />
+      <WhyMe />
       <SystemProcess />
       <Portfolio />
-      <WhyMe />
-      <RotatingProcess />
-      <Partners />
+      <CommissionCalculator />
+      <Pricing />
       <SelectedArticles />
-
       <FAQ />
       <CTA />
     </main>
@@ -73,13 +59,12 @@ function App() {
     <>
       <ScrollToTop />
       <CookieBanner />
-      <GooeyFilter />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/oferta" element={<OfertaPage />} />
         <Route path="/strony-dla-pensjonatow" element={<ServicePage pageKey="strony-dla-pensjonatow" />} />
         <Route path="/strony-dla-apartamentow" element={<ServicePage pageKey="strony-dla-apartamentow" />} />
-        <Route path="/wdrozenia-hotres" element={<ServicePage pageKey="wdrozenia-hotres" />} />
+        <Route path="/wdrozenia-hotres" element={<Navigate to="/oferta" replace />} />
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/polityka-prywatnosci" element={<Privacy />} />

@@ -19,7 +19,7 @@ const BlogIndex = () => {
           name="description"
           content="Blog dla właścicieli noclegów w Zakopanem, na Podhalu i w Szczyrku. Artykuły o stronach, rezerwacjach bezpośrednich i automatyzacji obsługi obiektu."
         />
-        <link rel="canonical" href="https://www.brosystems.pl/blog" />
+        <link rel="canonical" href="https://brosystems.pl/blog" />
       </Helmet>
       <TopBar />
       <Navbar />

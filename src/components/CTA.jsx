@@ -1,145 +1,172 @@
-import { useEffect, useRef, useState } from 'react';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useState } from 'react';
+import { Phone, Mail, MessageCircle, Building2, CheckCircle2, Send } from 'lucide-react';
+import SectionSubtitle from './ui/SectionSubtitle';
 import styles from './CTA.module.css';
 
-const talkPoints = [
-  'sprawdzimy, dlaczego obecna strona nie daje tylu telefonów i rezerwacji, ile powinna',
-  'ustalimy, czy lepsza będzie nowa strona, przebudowa czy podpięcie systemu rezerwacji',
-  'pokażę Ci prosty kierunek zmian pod Twój obiekt i sposób pracy'
-];
-
 const CTA = () => {
-  const revealRef = useScrollReveal();
-  const calendarTriggerRef = useRef(null);
-  const [calendarLoaded, setCalendarLoaded] = useState(false);
+  const [propertyName, setPropertyName] = useState('');
+  const [unitsCount, setUnitsCount] = useState('do 5 pokoi / domków');
+  const [scope, setScope] = useState('Pakiet Start iCal (130 zł/msc)');
+  const [phone, setPhone] = useState('');
 
-  useEffect(() => {
-    const trigger = calendarTriggerRef.current;
-    if (!trigger) return undefined;
+  const buildInquiryText = () => {
+    const parts = [
+      'Dzień dobry, proszę o kontakt i wycenę BroSystems.',
+      propertyName.trim() ? `Obiekt / miejscowość: ${propertyName.trim()}` : null,
+      `Wielkość obiektu: ${unitsCount}`,
+      `Interesuje mnie: ${scope}`,
+      phone.trim() ? `Telefon zwrotny: ${phone.trim()}` : null,
+    ].filter(Boolean);
+    return parts.join('\n');
+  };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setCalendarLoaded(true);
-            observer.disconnect();
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: '200px 0px',
-        threshold: 0.15,
-      }
-    );
+  const handleWhatsAppSubmit = (e) => {
+    e.preventDefault();
+    const url = `https://wa.me/48600176361?text=${encodeURIComponent(buildInquiryText())}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
-    observer.observe(trigger);
-
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!calendarLoaded) return undefined;
-
-    (function (C, A, L) {
-      let p = function (a, ar) {
-        a.q.push(ar);
-      };
-      let d = C.document;
-      C.Cal =
-        C.Cal ||
-        function () {
-          let cal = C.Cal;
-          let ar = arguments;
-          if (!cal.loaded) {
-            cal.ns = {};
-            cal.q = cal.q || [];
-            d.head.appendChild(d.createElement('script')).src = A;
-            cal.loaded = true;
-          }
-          if (ar[0] === L) {
-            const api = function () {
-              p(api, arguments);
-            };
-            const namespace = ar[1];
-            api.q = api.q || [];
-            if (typeof namespace === 'string') {
-              cal.ns[namespace] = cal.ns[namespace] || api;
-              p(cal.ns[namespace], ar);
-              p(cal, ['initNamespace', namespace]);
-            } else p(cal, ar);
-            return;
-          }
-          p(cal, ar);
-        };
-    })(window, 'https://app.cal.com/embed/embed.js', 'init');
-
-    Cal('init', 'rozmowa-przedstawienie-oferty-omowienie-planu-działania', {
-      origin: 'https://app.cal.com',
-    });
-
-    Cal.ns['rozmowa-przedstawienie-oferty-omowienie-planu-działania']('inline', {
-      elementOrSelector: '#my-cal-inline-rozmowa-przedstawienie-oferty-omowienie-planu-działania',
-      config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
-      calLink: 'brosystems/rozmowa-przedstawienie-oferty-omowienie-planu-działania',
-    });
-
-    Cal.ns['rozmowa-przedstawienie-oferty-omowienie-planu-działania']('ui', {
-      hideEventTypeDetails: false,
-      layout: 'month_view',
-    });
-  }, [calendarLoaded]);
+  const handleEmailSubmit = () => {
+    const subject = encodeURIComponent(`Zapytanie o wycenę BroSystems${propertyName ? ` — ${propertyName}` : ''}`);
+    const body = encodeURIComponent(buildInquiryText());
+    window.location.href = `mailto:kontakt@brosystems.pl?subject=${subject}&body=${body}`;
+  };
 
   return (
-    <section id="kontakt" className={`section ${styles.cta}`} ref={revealRef}>
-      <div className={`container ${styles.container}`}>
-        <h2 className={`heading-xl ${styles.title} reveal fade-in`}>Chcesz odzyskać więcej rezerwacji <strong>z własnej strony?</strong></h2>
-        <p className={`text-lg ${styles.description} reveal fade-in delay-100`}>
-          Umów bezpłatną rozmowę i sprawdźmy, co dziś blokuje kontakt z gościem albo przejście do rezerwacji z własnej strony.
-        </p>
+    <section id="kontakt" className={`section ${styles.section}`}>
+      <div className="container">
+        <div className={styles.grid}>
+          {/* Left: Direct instant contact — zero Calendly friction */}
+          <div className={styles.leftCol}>
+            <SectionSubtitle>Kontakt i bezpłatna wycena</SectionSubtitle>
+            <h2 className={`heading-lg ${styles.title}`}>
+              Porozmawiajmy konkretnie o Twoim obiekcie
+            </h2>
+            <p className={styles.desc}>
+              Nie każemy wypełniać długich formularzy ani umawiać się przez skomplikowane kalendarze.
+              Zadzwoń, napisz na WhatsApp albo zostaw 3 krótkie informacje obok — przygotujemy uczciwą
+              wycenę i pokażemy system na żywo w 15 minut.
+            </p>
 
-        <div className={`${styles.auditBox} reveal fade-in delay-100`}>
-          <h3 className={styles.auditTitle}>Na rozmowie przechodzimy przez konkret</h3>
-          <ul className={styles.auditList}>
-            {talkPoints.map((point) => (
-              <li key={point}>
-                <svg className={styles.checkIcon} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
+            <div className={styles.directCards}>
+              <a href="tel:+48600176361" className={styles.directCard}>
+                <span className={styles.directIcon}>
+                  <Phone size={20} />
+                </span>
+                <div>
+                  <span className={styles.directLabel}>Zadzwoń bezpośrednio (pon–pt, 9:00–17:00)</span>
+                  <strong>+48 600 176 361</strong>
+                </div>
+              </a>
 
-        <div className={`${styles.directContact} reveal fade-in delay-200`}>
-          <div className={styles.contactItem}>
-            <span className={styles.contactLabel}>Wyślij link do obecnej strony:</span>
-            <a href="mailto:kontakt@brosystems.pl" className={styles.contactButton}>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              kontakt@brosystems.pl
-            </a>
+              <a
+                href="https://wa.me/48600176361"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.directCard}
+              >
+                <span className={`${styles.directIcon} ${styles.iconGreen}`}>
+                  <MessageCircle size={20} />
+                </span>
+                <div>
+                  <span className={styles.directLabel}>Najszybsza odpowiedź — wyślij link do obiektu</span>
+                  <strong>Napisz na WhatsApp →</strong>
+                </div>
+              </a>
+
+              <a href="mailto:kontakt@brosystems.pl" className={styles.directCard}>
+                <span className={styles.directIcon}>
+                  <Mail size={20} />
+                </span>
+                <div>
+                  <span className={styles.directLabel}>Wiadomość e-mail</span>
+                  <strong>kontakt@brosystems.pl</strong>
+                </div>
+              </a>
+            </div>
+
+            <div className={styles.companyBox}>
+              <Building2 size={18} aria-hidden="true" />
+              <span>
+                <strong>Krzysztof Żebrowski BROSYSTEMS</strong> · NIP 9512661548 · ul. Eugeniusza
+                Lokajskiego 20/24, 02-793 Warszawa
+              </span>
+            </div>
           </div>
 
-          <div className={styles.contactItem}>
-            <span className={styles.contactLabel}>Zadzwoń, jeśli chcesz omówić obiekt od razu:</span>
-            <a href="tel:+48600176361" className={styles.contactButton}>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              +48 600 176 361
-            </a>
-          </div>
+          {/* Right: 30-second quick quote builder */}
+          <div className={styles.rightCol}>
+            <form className={styles.quoteCard} onSubmit={handleWhatsAppSubmit}>
+              <h3>Szybkie zapytanie o wycenę (30 sekund)</h3>
+              <p className={styles.quoteSub}>
+                Uzupełnij 3 pola — otworzy się gotowa wiadomość na WhatsApp lub w Twojej poczcie.
+              </p>
 
-          <div className={styles.contactItem}>
-            <span className={styles.contactLabel}>Albo napisz na WhatsApp:</span>
-            <a
-              href="https://wa.me/48600176361"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.contactButton}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
-              </svg>
-              WhatsApp
-            </a>
+              <div className={styles.field}>
+                <label htmlFor="cta-property">Nazwa obiektu lub miejscowość</label>
+                <input
+                  id="cta-property"
+                  type="text"
+                  placeholder="np. Domki pod Lasem, Zakopane"
+                  value={propertyName}
+                  onChange={(e) => setPropertyName(e.target.value)}
+                />
+              </div>
+
+              <div className={styles.field}>
+                <label htmlFor="cta-units">Liczba pokoi / domków / apartamentów</label>
+                <select
+                  id="cta-units"
+                  value={unitsCount}
+                  onChange={(e) => setUnitsCount(e.target.value)}
+                >
+                  <option value="do 5 pokoi / domków">Do 5 pokoi lub domków</option>
+                  <option value="6–15 pokoi / domków">6–15 pokoi lub domków</option>
+                  <option value="16–30 pokoi / jednostek">16–30 pokoi / jednostek</option>
+                  <option value="powyżej 30 jednostek">Powyżej 30 jednostek</option>
+                </select>
+              </div>
+
+              <div className={styles.field}>
+                <label htmlFor="cta-scope">Czego potrzebujesz?</label>
+                <select
+                  id="cta-scope"
+                  value={scope}
+                  onChange={(e) => setScope(e.target.value)}
+                >
+                  <option value="Pakiet Start iCal (130 zł/msc)">Pakiet Start iCal (130 zł/msc, do 5 pokoi)</option>
+                  <option value="Pełny system rezerwacji + Channel Manager API">Pełny system + synchronizacja API</option>
+                  <option value="Nowa strona WWW + system rezerwacji">Nowa strona WWW + system BroSystems</option>
+                  <option value="Chcę krótki pokaz systemu na żywo">Chcę krótki pokaz systemu (15 min)</option>
+                </select>
+              </div>
+
+              <div className={styles.field}>
+                <label htmlFor="cta-phone">Twój numer telefonu (opcjonalnie)</label>
+                <input
+                  id="cta-phone"
+                  type="tel"
+                  placeholder="np. 600 000 000"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </div>
+
+              <div className={styles.formActions}>
+                <button type="submit" className={styles.btnWhatsapp}>
+                  <MessageCircle size={18} />
+                  Wyślij przez WhatsApp
+                </button>
+                <button type="button" onClick={handleEmailSubmit} className={styles.btnEmail}>
+                  <Send size={16} />
+                  Wyślij e-mailem
+                </button>
+              </div>
+
+              <p className={styles.assurance}>
+                <CheckCircle2 size={15} /> Bez zobowiązań · Odpowiadamy zwykle tego samego dnia roboczego
+              </p>
+            </form>
           </div>
         </div>
       </div>

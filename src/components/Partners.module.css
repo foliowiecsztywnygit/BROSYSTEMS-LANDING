@@ -1,146 +1,55 @@
-.partners {
-  background-color: var(--bg);
-  padding: 0rem 0 6rem 0; /* Zmniejszony górny padding, aby przybliżyć do procesu */
+.strip {
+  background-color: #FFFFFF;
   border-bottom: 1px solid var(--gray-mid);
+  padding: 1.85rem 0;
 }
 
-.header {
-  margin-bottom: 4rem;
-  text-align: center;
+.container {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
   align-items: center;
 }
 
-.title {
-  margin: 0;
-  font-weight: 800;
-  text-transform: uppercase;
+.label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
 }
 
-.marqueeWrapper {
-  width: 100%;
-  overflow: hidden;
-  position: relative;
+.grid {
   display: flex;
-  padding: 1rem 0; /* Odstęp żeby hover transform nie obcinał kart */
-  
-  /* Maskowanie z obu stron, aby pasek wyłaniał się z ciemności */
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
-}
-
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: scroll 60s linear infinite;
-}
-
-.marquee:hover {
-  animation-play-state: paused;
-}
-
-.marqueeGroup {
-  display: flex;
-  gap: 3rem;
-  padding-right: 3rem; /* Musi odpowiadać wielkości gap */
-}
-
-@keyframes scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.partnerItem {
-  display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  height: 80px;
-  padding: 0 2rem;
-  cursor: default;
+  gap: 0.65rem;
 }
 
-.imageWrapper {
-  position: relative;
-  max-height: 45px;
-  width: 180px;
-  display: flex;
+.item {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.9rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--gray-mid);
+  font-size: 0.88rem;
 }
 
-.partnerLogo {
-  max-height: 45px;
-  max-width: 180px;
-  object-fit: contain;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  position: absolute;
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
-.whiteLogo {
-  opacity: 1;
-  scale: 160%;
-}
-
-.colorLogo {
-  opacity: 0;
-}
-
-/* .partnerItem:hover .whiteLogo {
-  opacity: 0;
-  transform: scale(1.05);
-} */
-
-/* .partnerItem:hover .colorLogo {
-  opacity: 1;
-  transform: scale(1.05);
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--gray-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: color 0.4s ease, transform 0.4s ease;
-} */
-
-/* .partnerItem:hover .partnerName {
+.item strong {
   color: var(--text);
-  transform: scale(1.05);
-} */
+  font-weight: 700;
+}
 
-@media (max-width: 768px) {
-  .marqueeGroup {
-    gap: 1.5rem;
-    padding-right: 1.5rem;
-  }
-  
-  .partnerItem {
-    padding: 0 1rem;
-    height: 60px;
-  }
-  
-  .partnerLogo {
-    max-height: 35px;
-    max-width: 140px;
-  }
-  
-  .partnerName {
-    font-size: 1.125rem;
-  }
+.mode {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }

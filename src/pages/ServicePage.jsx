@@ -21,13 +21,13 @@ const ServicePage = ({ pageKey }) => {
       <Helmet>
         <title>{page.metaTitle}</title>
         <meta name="description" content={page.metaDescription} />
-        <link rel="canonical" href={`https://www.brosystems.pl${page.path}`} />
+        <link rel="canonical" href={`https://brosystems.pl${page.path}`} />
       </Helmet>
       <TopBar />
       <Navbar />
       <main className={styles.pageMain}>
         <div className={`container ${styles.pageContainer}`}>
-          <Breadcrumbs paths={[{ name: 'Strona Główna', url: '/' }, { name: 'Usługi', url: '/#uslugi' }, { name: page.title, url: page.path }]} />
+          <Breadcrumbs paths={[{ name: 'Strona Główna', url: '/' }, { name: 'Usługi', url: '/oferta' }, { name: page.title, url: page.path }]} />
           <section className={styles.hero}>
             <div className={styles.heroContent}>
               <span className={styles.eyebrow}>Oferta dla obiektu noclegowego</span>

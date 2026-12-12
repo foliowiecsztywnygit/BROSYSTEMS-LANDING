@@ -31,7 +31,7 @@
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #d8b4fe;
+  color: var(--purple-dark);
 }
 
 .title {
@@ -54,7 +54,8 @@
 .postCard {
   border: 1px solid var(--gray-mid);
   border-radius: 1.5rem;
-  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
 }
 
 .statsCard,
@@ -131,7 +132,7 @@
   margin-bottom: 0.65rem;
   font-size: 1.02rem;
   font-weight: 700;
-  color: #e4e4e7;
+  color: var(--text);
   line-height: 1.4;
 }
 
@@ -171,7 +172,7 @@
 
 .sectionCard strong,
 .sectionCard b {
-  color: #ffffff;
+  color: var(--text);
   font-weight: 700;
 }
 
@@ -181,14 +182,14 @@
 }
 
 .sectionCard a {
-  color: #c084fc;
+  color: var(--purple-dark);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
 }
 
 .sectionCard a:hover {
-  color: #e9d5ff;
+  color: var(--purple-hover);
 }
 
 /* Lists styling inside blog article cards */
@@ -217,8 +218,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #c084fc;
-  box-shadow: 0 0 8px rgba(192, 132, 252, 0.6);
+  background: var(--purple-dark);
 }
 
 .sectionCard ol {
@@ -245,7 +245,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  color: #c084fc;
+  color: var(--purple-dark);
   font-weight: 700;
   font-family: var(--font-heading);
 }
@@ -265,8 +265,8 @@
   margin: 1.75rem 0;
   border: 1px solid var(--gray-mid);
   border-radius: 1rem;
-  background: rgba(18, 18, 22, 0.75);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
   scrollbar-width: thin;
   scrollbar-color: var(--gray-mid) transparent;
 }
@@ -297,7 +297,7 @@
 }
 
 .markdownTable thead {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--purple-soft);
   border-bottom: 1px solid var(--gray-mid);
 }
 
@@ -308,13 +308,13 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #d8b4fe;
+  color: var(--purple-dark);
 }
 
 .markdownTable td {
   padding: 0.85rem 1rem;
   color: var(--gray-dark);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--gray-mid);
   vertical-align: middle;
 }
 
@@ -338,27 +338,27 @@
 /* Blockquotes, Code, Pre, HR */
 .sectionCard blockquote {
   border-left: 3px solid var(--purple-dark);
-  background: rgba(160, 32, 240, 0.06);
+  background: var(--purple-soft);
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
   border-radius: 0 0.75rem 0.75rem 0;
   font-style: italic;
-  color: #e4e4e7;
+  color: var(--text);
 }
 
 .sectionCard blockquote p {
-  color: #e4e4e7;
+  color: var(--text);
   margin-bottom: 0;
 }
 
 .sectionCard code {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
   padding: 0.2rem 0.45rem;
   border-radius: 0.35rem;
   font-size: 0.88em;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  color: #f472b6;
+  color: var(--purple-dark);
 }
 
 .sectionCard pre {
@@ -374,7 +374,7 @@
   background: transparent;
   border: none;
   padding: 0;
-  color: #e4e4e7;
+  color: var(--text);
 }
 
 .sectionCard hr {
@@ -424,7 +424,7 @@
   border: 1px solid var(--gray-mid);
   border-radius: 1rem;
   color: var(--text);
-  background: rgba(255,255,255,0.02);
+  background: #FFFFFF;
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
@@ -501,21 +501,21 @@
   margin: 1.75rem auto 1rem;
   border: 1px solid var(--purple-dark);
   border-radius: 9999px;
-  background: rgba(160, 32, 240, 0.15);
+  background: var(--purple-dark);
   color: #ffffff !important;
   text-decoration: none !important;
   font-weight: 700;
   font-size: 1.05rem;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(160, 32, 240, 0.25);
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
 }
 
 .blogCta:hover,
 :global(.blog-cta):hover {
   background: var(--purple-dark);
-  border-color: #c084fc;
+  border-color: var(--purple-dark);
   color: #ffffff !important;
-  box-shadow: 0 0 25px rgba(160, 32, 240, 0.5);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.28);
   transform: translateY(-2px);
 }
 
