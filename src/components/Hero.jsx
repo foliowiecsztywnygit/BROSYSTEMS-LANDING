@@ -111,9 +111,9 @@ const Hero = () => {
           </h1>
 
           <p className={styles.subtitle}>
-            Wdrażamy dla pensjonatów, willi, domków i apartamentów nowoczesną stronę WWW, prosty
-            formularz rezerwacji z płatnością BLIK oraz jeden terminarz zsynchronizowany z Booking.com,
-            Airbnb i Nocowanie.pl. Wszystko konfigurujemy i uruchamiamy za Ciebie.
+            Dla pensjonatów, willi, domków i apartamentów wdrażam nowoczesną stronę WWW, prosty
+            formularz rezerwacji z płatnością BLIK oraz jeden terminarz BroSystems zsynchronizowany
+            z Booking.com, Airbnb i Nocowanie.pl. Wszystko konfiguruję i uruchamiam za Ciebie.
           </p>
 
           <ul className={styles.bullets}>

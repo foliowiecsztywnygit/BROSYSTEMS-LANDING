@@ -6,6 +6,7 @@ import Hero from './components/Hero';
 import Partners from './components/Partners';
 import WhyMe from './components/WhyMe';
 import SystemProcess from './components/SystemProcess';
+import LiveSiteDemo from './components/LiveSiteDemo';
 import Portfolio from './components/Portfolio';
 import CommissionCalculator from './components/CommissionCalculator';
 import Pricing from './components/Pricing';
@@ -43,6 +44,7 @@ const Home = () => (
       <Partners />
       <WhyMe />
       <SystemProcess />
+      <LiveSiteDemo />
       <Portfolio />
       <CommissionCalculator />
       <Pricing />

@@ -26,9 +26,9 @@ const Footer = () => {
             <h4>System i oferta</h4>
             <ul>
               <li><Link to="/#dzialanie">Jak działa system</Link></li>
+              <li><Link to="/#podglad-strony">Podgląd na Twojej stronie</Link></li>
               <li><Link to="/#portfolio">Case Study i realizacje</Link></li>
               <li><Link to="/oferta">Oferta i wycena</Link></li>
-              <li><Link to="/demo">Zobacz demo wideo</Link></li>
               <li><Link to="/blog">Blog dla właścicieli</Link></li>
             </ul>
           </div>
@@ -41,8 +41,8 @@ const Footer = () => {
                   Logowanie do panelu
                 </a>
               </li>
-              <li><a href="tel:+48600176361">+48 600 176 361 (pon–pt)</a></li>
-              <li><a href="mailto:kontakt@brosystems.pl">kontakt@brosystems.pl</a></li>
+              <li><a href="tel:+48600176361">+48 600 176 361 (7 dni, 8:00–21:00)</a></li>
+              <li><Link to="/#kontakt">kontakt@brosystems.pl</Link></li>
               <li>
                 <a href="https://wa.me/48600176361" target="_blank" rel="noopener noreferrer">
                   WhatsApp

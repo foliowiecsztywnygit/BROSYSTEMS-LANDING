@@ -5,8 +5,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(2rem, 4vw, 3.25rem);
   align-items: start;
 }
 
@@ -21,207 +21,423 @@
 }
 
 .desc {
-  font-size: 1.04rem;
-  line-height: 1.68;
+  font-size: 1.02rem;
+  line-height: 1.66;
   color: var(--gray-dark);
 }
 
-.directCards {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  margin-top: 0.35rem;
-}
-
-.directCard {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.15rem;
-  border-radius: 14px;
-  background: #FFFFFF;
-  border: 1.5px solid var(--gray-mid);
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-}
-
-.directCard:hover {
-  border-color: var(--purple-dark);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-}
-
-.directIcon {
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
-  background: var(--purple-soft);
-  color: var(--purple-dark);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.iconGreen {
-  background: var(--green-soft);
-  color: var(--green);
-}
-
-.directLabel {
-  display: block;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.directCard strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 1.12rem;
-  color: var(--text);
-}
-
-.companyBox {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  padding: 0.9rem 1rem;
-  border-radius: 12px;
-  background: #FFFFFF;
+/* Stripe-style 1px contact table — zero generic Lucide icon boxes */
+.contactTable {
   border: 1px solid var(--gray-mid);
-  font-size: 0.84rem;
-  color: var(--gray-dark);
-  line-height: 1.5;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  overflow: hidden;
   margin-top: 0.25rem;
 }
 
-.companyBox svg {
-  color: var(--purple-dark);
-  flex-shrink: 0;
-  margin-top: 2px;
+.contactRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--gray-mid);
+  transition: background-color 0.16s ease;
 }
 
-/* Right: Quick Quote Form */
+.contactRow:last-child {
+  border-bottom: none;
+}
+
+a.contactRow:hover {
+  background-color: #FAF9FC;
+}
+
+.contactMeta {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #5A5A70;
+}
+
+.contactValueRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.contactValueRow strong {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  color: var(--text);
+}
+
+.rowArrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--purple-dark);
+}
+
+.rowArrowGreen {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #248E4E;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.68rem;
+  border-radius: 6px;
+  border: 1px solid var(--gray-mid);
+  background-color: #FAF9FC;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.copyBtn:hover {
+  border-color: #09090B;
+  background-color: #FFFFFF;
+}
+
+.companyBox {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--gray-mid);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.companyLabel {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #5A5A70;
+}
+
+.companyBox p {
+  font-size: 0.83rem;
+  color: var(--gray-dark);
+  line-height: 1.5;
+}
+
+/* Right: Custom Stripe-style Form Card */
 .quoteCard {
   background: #FFFFFF;
   border: 1px solid var(--gray-mid);
-  border-radius: 16px;
-  padding: clamp(1.45rem, 3vw, 2rem);
-  box-shadow: var(--shadow-sm);
+  border-radius: 10px;
+  padding: clamp(1.4rem, 2.8vw, 2rem);
+}
+
+.formInner {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
-.quoteCard h3 {
-  font-size: 1.32rem;
+.formHeader h3 {
+  font-size: 1.28rem;
+  margin-bottom: 0.25rem;
 }
 
-.quoteSub {
-  font-size: 0.92rem;
+.formHeader p {
+  font-size: 0.9rem;
   color: var(--gray-dark);
-  margin-top: -0.35rem;
+}
+
+.hpField {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.38rem;
+  gap: 0.42rem;
 }
 
-.field label {
-  font-size: 0.88rem;
+.fieldLabel {
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--text);
 }
 
-.field input,
-.field select {
-  width: 100%;
-  min-height: 46px;
-  padding: 0.65rem 0.85rem;
-  border-radius: 10px;
-  border: 1.5px solid var(--gray-mid);
-  background: var(--bg);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.96rem;
-  transition: border-color 0.2s ease;
+/* Custom Segmented Control for Units Count */
+.unitsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.42rem;
 }
 
-.field input:focus,
-.field select:focus {
-  outline: none;
+.unitPill {
+  min-height: 42px;
+  padding: 0.45rem 0.5rem;
+  border-radius: 7px;
+  border: 1px solid var(--gray-mid);
+  background-color: #FAF9FC;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.unitPill:hover {
+  border-color: #A1A1AA;
+}
+
+.unitPillActive {
+  background-color: #09090B;
+  border-color: #09090B;
+  color: #FAFAFA;
+}
+
+/* Custom Multi-Select Cards for Scope */
+.scopeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.scopeCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  text-align: left;
+  padding: 0.72rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--gray-mid);
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.scopeCard:hover {
+  border-color: #A1A1AA;
+}
+
+.scopeCardActive {
+  border-color: #09090B;
+  background-color: #FAF9FC;
+  box-shadow: inset 0 0 0 1px #09090B;
+}
+
+.scopeCheck {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid #D4D4D8;
+  background-color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.scopeCheckActive {
+  background-color: var(--purple-dark);
   border-color: var(--purple-dark);
+  color: #FFFFFF;
+}
+
+.scopeText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.scopeText strong {
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.scopeText span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.inputsPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.82rem;
+  border-radius: 7px;
+  border: 1px solid #D4D4D8;
   background: #FFFFFF;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: border-color 0.16s ease;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #09090B;
+}
+
+.errorBanner {
+  padding: 0.65rem 0.85rem;
+  border-radius: 7px;
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  font-weight: 600;
 }
 
 .formActions {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 0.75rem;
-  margin-top: 0.35rem;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 0.65rem;
+  margin-top: 0.15rem;
 }
 
-.btnWhatsapp,
-.btnEmail {
-  min-height: 48px;
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  font-family: var(--font-heading);
-  font-size: 0.94rem;
-  font-weight: 700;
+.btnPrimary,
+.btnWhatsapp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: var(--transition);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btnPrimary {
+  background-color: var(--purple-dark);
+  border: 1px solid var(--purple-dark);
+  color: #FFFFFF;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background-color: var(--purple-hover);
+  border-color: var(--purple-hover);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .btnWhatsapp {
-  border: none;
-  background: #16A34A;
-  color: #FFFFFF;
+  background-color: #FFFFFF;
+  border: 1px solid #D4D4D8;
+  color: var(--text);
 }
 
 .btnWhatsapp:hover {
-  background: #15803D;
-  transform: translateY(-1px);
+  border-color: #248E4E;
+  color: #166534;
+  background-color: #ECFDF3;
 }
 
-.btnEmail {
-  border: 1.5px solid var(--purple-dark);
-  background: var(--purple-soft);
-  color: var(--purple-dark);
+.spinner {
+  animation: spin 0.8s linear infinite;
 }
 
-.btnEmail:hover {
-  background: var(--purple-dark);
-  color: #FFFFFF;
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .assurance {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
+  text-align: center;
 }
 
-.assurance svg {
-  color: var(--green);
-  flex-shrink: 0;
+/* Confirmation Screen */
+.successState {
+  padding: 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
 }
 
-@media (max-width: 920px) {
+.successBadge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #166534;
+  background-color: #ECFDF3;
+  border: 1px solid #BBF7D0;
+  padding: 0.24rem 0.6rem;
+  border-radius: 4px;
+}
+
+.successState h3 {
+  font-size: 1.35rem;
+}
+
+.successState p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--gray-dark);
+}
+
+.successState a {
+  color: var(--purple-dark);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.resetBtn {
+  padding: 0.55rem 0.95rem;
+  border-radius: 7px;
+  border: 1px solid #D4D4D8;
+  background-color: #FFFFFF;
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.resetBtn:hover {
+  border-color: #09090B;
+}
+
+@media (max-width: 960px) {
   .grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 580px) {
+  .scopeGrid,
+  .inputsPair,
   .formActions {
     grid-template-columns: 1fr;
+  }
+
+  .contactValueRow {
+    flex-wrap: wrap;
   }
 }
