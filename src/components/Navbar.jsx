@@ -4,24 +4,6 @@ import { Phone, LogIn } from 'lucide-react';
 import GooeyButton from './ui/GooeyButton';
 import styles from './Navbar.module.css';
 
-const BrandMark = () => (
-  <span className={styles.brandLockup}>
-    <span className={styles.brandIcon} aria-hidden="true">
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="28" height="28" rx="8" fill="#6D28D9" />
-        <rect x="6" y="7" width="16" height="14" rx="3" stroke="#FFFFFF" strokeWidth="1.9" />
-        <path d="M6 12H22" stroke="#FFFFFF" strokeWidth="1.8" />
-        <path d="M10.5 5.5V8.5M17.5 5.5V8.5" stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round" />
-        <rect x="9.5" y="14.5" width="4.5" height="3.2" rx="1" fill="#A7F3D0" />
-        <rect x="15.2" y="14.5" width="3.5" height="3.2" rx="1" fill="#DDD6FE" />
-      </svg>
-    </span>
-    <span className={styles.brandText}>
-      Bro<span className={styles.brandAccent}>Systems</span>
-    </span>
-  </span>
-);
-
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -66,7 +48,9 @@ const Navbar = () => {
       >
         <div className={`container ${styles.navContainer}`}>
           <Link to="/" className={styles.logo} onClick={closeMenu} aria-label="BroSystems — Strona główna">
-            <BrandMark />
+            <span className={styles.logoBadge}>
+              <img src="/logo.png" alt="BroSystems" className={styles.logoImage} />
+            </span>
           </Link>
 
           <button

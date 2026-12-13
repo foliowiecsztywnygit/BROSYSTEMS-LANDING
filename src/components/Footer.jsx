@@ -11,9 +11,9 @@ const Footer = () => {
       <div className={`container ${styles.container}`}>
         <div className={styles.topGrid}>
           <div className={styles.brandCol}>
-            <p className={styles.brandName}>
-              Bro<span>Systems</span>
-            </p>
+            <Link to="/" className={styles.footerLogoLink} aria-label="BroSystems">
+              <img src="/logo.png" alt="BroSystems" className={styles.footerLogo} />
+            </Link>
             <p className={styles.brandDesc}>
               System rezerwacji bezpośrednich, terminarz z synchronizacją portali (API i iCal) oraz nowoczesne strony internetowe dla pensjonatów, willi, domków i apartamentów.
             </p>

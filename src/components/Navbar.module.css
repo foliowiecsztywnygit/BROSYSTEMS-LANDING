@@ -31,30 +31,26 @@
   flex-shrink: 0;
 }
 
-.brandLockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.brandIcon {
+.logoBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.25);
-  border-radius: 8px;
+  background-color: #16161F;
+  padding: 0.42rem 0.9rem;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(22, 22, 31, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.brandText {
-  font-family: var(--font-heading);
-  font-size: 1.32rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text);
+.logo:hover .logoBadge {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
 }
 
-.brandAccent {
-  color: var(--purple-dark);
+.logoImage {
+  height: 30px;
+  width: auto;
+  display: block;
 }
 
 .navLinks {
