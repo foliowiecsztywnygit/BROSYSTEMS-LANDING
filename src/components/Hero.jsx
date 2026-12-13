@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Check, Phone, Pause, Play } from 'lucide-react';
+import { Check, Phone, Pause, Play, RefreshCw, Loader2 } from 'lucide-react';
 import GooeyButton from './ui/GooeyButton';
 import styles from './Hero.module.css';
+
+const STEP_DURATION_MS = 3600;
 
 const DEMO_STEPS = [
   {
@@ -17,30 +19,82 @@ const DEMO_STEPS = [
   {
     id: 2,
     shortLabel: '3. Terminarz',
-    caption: 'Rezerwacja od razu pojawia się jako zielony pasek w panelu BroSystems.',
+    caption: 'Rezerwacja od razu rozrysowuje się jako zielony pasek w panelu BroSystems.',
   },
   {
     id: 3,
     shortLabel: '4. Synchronizacja',
-    caption: 'Dostępność terminu aktualizuje się automatycznie w połączonych portalach.',
+    caption: 'Dostępność terminu blokuje się automatycznie w Booking.com i Airbnb.',
   },
 ];
 
 const Hero = () => {
   const [step, setStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  // Micro-phase inside each step to mark the exact action dynamically
+  const [subPhase, setSubPhase] = useState(0);
 
+  // Auto-advance between the 4 steps
   useEffect(() => {
     if (!isPlaying) return undefined;
     const timer = setInterval(() => {
       setStep((prev) => (prev + 1) % DEMO_STEPS.length);
-    }, 3200);
+    }, STEP_DURATION_MS);
     return () => clearInterval(timer);
   }, [isPlaying]);
 
+  // Choreographed micro-timings inside the active step
+  useEffect(() => {
+    setSubPhase(0);
+    const timers = [];
+
+    if (step === 0) {
+      // 0 -> cursor hovers CTA (650ms) -> 2: clicks CTA (1750ms)
+      timers.push(setTimeout(() => setSubPhase(1), 650));
+      timers.push(setTimeout(() => setSubPhase(2), 1750));
+    } else if (step === 1) {
+      // 0 -> cursor clicks BLIK (550ms) -> 2: moves to Pay CTA (1250ms) -> 3: clicks & "Przetwarzanie..." (1950ms)
+      timers.push(setTimeout(() => setSubPhase(1), 550));
+      timers.push(setTimeout(() => setSubPhase(2), 1250));
+      timers.push(setTimeout(() => setSubPhase(3), 1950));
+    } else if (step === 2) {
+      // 0 -> transfer pulse down (180ms) -> 2: Gantt bar draws left-to-right (520ms)
+      timers.push(setTimeout(() => setSubPhase(1), 180));
+      timers.push(setTimeout(() => setSubPhase(2), 520));
+    } else if (step === 3) {
+      // 0 -> Booking locks (320ms) -> 2: Airbnb locks (760ms)
+      timers.push(setTimeout(() => setSubPhase(1), 320));
+      timers.push(setTimeout(() => setSubPhase(2), 760));
+    }
+
+    return () => timers.forEach(clearTimeout);
+  }, [step]);
+
   const isPaymentStep = step === 1;
   const isConfirmed = step >= 2;
-  const isSynced = step >= 3;
+  const isBarVisible = step > 2 || (step === 2 && subPhase >= 2);
+  const isTransferring = step === 2 && subPhase >= 1;
+  const isBookingLocked = step === 3 && subPhase >= 1;
+  const isAirbnbLocked = step === 3 && subPhase >= 2;
+
+  // Virtual cursor coordinates (relative to widgetContent box) for desktop clarity
+  const showCursor = step === 0 || step === 1;
+  let cursorClass = styles.cursorHidden;
+  let isCursorClicking = false;
+  if (step === 0) {
+    cursorClass = subPhase === 0 ? styles.cursorStep0Start : styles.cursorStep0Cta;
+    isCursorClicking = subPhase === 2;
+  } else if (step === 1) {
+    if (subPhase === 0) cursorClass = styles.cursorStep1Blik;
+    else if (subPhase === 1) {
+      cursorClass = styles.cursorStep1Blik;
+      isCursorClicking = true;
+    } else if (subPhase === 2) cursorClass = styles.cursorStep1Pay;
+    else {
+      cursorClass = styles.cursorStep1Pay;
+      isCursorClicking = true;
+    }
+  }
 
   return (
     <section className={styles.hero}>
@@ -100,11 +154,13 @@ const Hero = () => {
           </p>
         </div>
 
-        {/* Right: Minimalist, proportionally accurate preview of real frontend-widget + admin-panel */}
+        {/* Right: Enlarged, dynamic, proportionally accurate preview of real frontend-widget + admin-panel */}
         <div className={styles.heroRight}>
           <div className={styles.stageWrap} aria-label="Podgląd ekranu rezerwacji i panelu BroSystems">
             <div className={styles.stageTopMeta}>
-              <span className={styles.stageCaptionText}>{DEMO_STEPS[step].caption}</span>
+              <span key={step} className={styles.stageCaptionText}>
+                {DEMO_STEPS[step].caption}
+              </span>
               <button
                 type="button"
                 className={styles.playPauseBtn}
@@ -117,7 +173,7 @@ const Hero = () => {
             </div>
 
             {/* 1. REAL FRONTEND-WIDGET UI (#f5f5f5 / #ffffff / #248e4e / 5px card / 3px button) */}
-            <div className={styles.widgetFrame}>
+            <div className={`${styles.widgetFrame} ${step <= 1 ? styles.frameFocus : ''}`}>
               <div className={styles.widgetTopBar}>
                 <div className={styles.widgetBrand}>
                   <span className={styles.widgetLogoBox}>W</span>
@@ -156,63 +212,120 @@ const Hero = () => {
                   </span>
                 </div>
 
-                {step === 0 && (
-                  <div className={styles.widgetRoomRow}>
-                    <div className={styles.widgetRoomInfo}>
-                      <strong>Domek #1 Widokowy</strong>
-                      <span>3 noclegi · maks. 6 os. · 55 m²</span>
-                    </div>
-                    <div className={styles.widgetRoomAction}>
-                      <div className={styles.widgetPriceBlock}>
-                        <strong>1 800 PLN</strong>
-                        <span>600 PLN / noc</span>
+                <div key={step === 0 ? 's0' : step === 1 ? 's1' : 's2'} className={styles.widgetStepViewport}>
+                  {step === 0 && (
+                    <div className={styles.widgetRoomRow}>
+                      <div className={styles.widgetRoomInfo}>
+                        <strong>Domek #1 Widokowy</strong>
+                        <span>3 noclegi · maks. 6 os. · 55 m²</span>
                       </div>
-                      <span className={styles.widgetPrimaryBtn}>Zarezerwuj</span>
-                    </div>
-                  </div>
-                )}
-
-                {isPaymentStep && (
-                  <div className={styles.widgetRoomRow}>
-                    <div className={styles.widgetRoomInfo}>
-                      <strong>Zadatek 30% · 540 PLN</strong>
-                      <div className={styles.widgetPayChips}>
-                        <span className={styles.widgetPayChipActive}>BLIK</span>
-                        <span className={styles.widgetPayChip}>Karta</span>
-                        <span className={styles.widgetPayChip}>Przelew</span>
+                      <div className={styles.widgetRoomAction}>
+                        <div className={styles.widgetPriceBlock}>
+                          <strong>1 800 PLN</strong>
+                          <span>600 PLN / noc</span>
+                        </div>
+                        <span
+                          className={`${styles.widgetPrimaryBtn} ${
+                            subPhase === 2 ? styles.widgetBtnPressed : ''
+                          }`}
+                        >
+                          Zarezerwuj
+                        </span>
                       </div>
                     </div>
-                    <div className={styles.widgetRoomAction}>
-                      <span className={styles.widgetPrimaryBtn}>Zarezerwuj i zapłać</span>
-                    </div>
-                  </div>
-                )}
+                  )}
 
-                {isConfirmed && (
-                  <div className={styles.widgetConfirmedRow}>
-                    <span className={styles.widgetConfirmedCheck}>
-                      <Check size={14} strokeWidth={3} />
-                    </span>
-                    <div className={styles.widgetRoomInfo}>
-                      <strong>Rezerwacja #BS-8421 potwierdzona</strong>
-                      <span>Domek #1 Widokowy · 14–17 sie · PIN gościa: 4918</span>
+                  {isPaymentStep && (
+                    <div className={styles.widgetRoomRow}>
+                      <div className={styles.widgetRoomInfo}>
+                        <strong>Zadatek 30% · 540 PLN</strong>
+                        <div className={styles.widgetPayChips}>
+                          <span
+                            className={`${styles.widgetPayChipActive} ${
+                              subPhase === 1 ? styles.chipPressed : ''
+                            }`}
+                          >
+                            BLIK
+                          </span>
+                          <span className={styles.widgetPayChip}>Karta</span>
+                          <span className={styles.widgetPayChip}>Przelew</span>
+                        </div>
+                      </div>
+                      <div className={styles.widgetRoomAction}>
+                        <span
+                          className={`${styles.widgetPrimaryBtn} ${
+                            subPhase === 3 ? styles.widgetBtnBusy : ''
+                          }`}
+                        >
+                          {subPhase === 3 ? (
+                            <>
+                              <Loader2 size={13} className={styles.btnSpinner} />
+                              Przetwarzanie...
+                            </>
+                          ) : (
+                            'Zarezerwuj i zapłać'
+                          )}
+                        </span>
+                      </div>
                     </div>
+                  )}
+
+                  {isConfirmed && (
+                    <div className={styles.widgetConfirmedRow}>
+                      <span className={styles.widgetConfirmedCheck}>
+                        <Check size={14} strokeWidth={3} />
+                      </span>
+                      <div className={styles.widgetRoomInfo}>
+                        <strong>Rezerwacja #BS-8421 potwierdzona</strong>
+                        <span>Domek #1 Widokowy · 14–17 sie · PIN gościa: 4918</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Minimalist Virtual Cursor (desktop only) */}
+                {showCursor && (
+                  <div className={`${styles.virtualCursor} ${cursorClass}`} aria-hidden="true">
+                    {isCursorClicking && <span className={styles.cursorRipple} />}
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M3 2L16 9.5L10 11.2L7.8 17L3 2Z"
+                        fill="#09090B"
+                        stroke="#FFFFFF"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </div>
                 )}
               </div>
             </div>
 
+            {/* Minimalist 1px Transfer Bridge between Guest Widget & Owner Panel */}
+            <div className={styles.transferBridge} aria-hidden="true">
+              <div className={styles.transferLine}>
+                {isTransferring && <span className={styles.transferPulse} />}
+              </div>
+              <span className={`${styles.transferLabel} ${isTransferring ? styles.transferLabelActive : ''}`}>
+                {step === 2 ? 'Zapis w Terminarzu' : step === 3 ? 'Synchronizacja OTA' : 'Przepływ rezerwacji'}
+              </span>
+            </div>
+
             {/* 2. REAL ADMIN-PANEL OBSIDIAN UI (#09090b / #121215 / #27272a / exact Gantt parallelograms) */}
-            <div className={styles.panelFrame}>
+            <div className={`${styles.panelFrame} ${step >= 2 ? styles.panelFocus : ''}`}>
               <div className={styles.panelTopBar}>
                 <div className={styles.panelBrand}>
                   <span className={styles.panelTitle}>Terminarz</span>
                   <span className={styles.panelSub}>Sierpień 2026</span>
                 </div>
                 <div className={styles.panelSyncPill}>
-                  <span className={styles.panelStatusDot} />
+                  {step === 3 ? (
+                    <RefreshCw size={12} className={styles.syncSpinOnce} />
+                  ) : (
+                    <span className={styles.panelStatusDot} />
+                  )}
                   <span>
-                    {isSynced ? 'Synchronizacja z portalami aktywna' : 'System aktywny'}
+                    {step === 3 ? 'Synchronizacja z portalami aktywna' : 'System aktywny'}
                   </span>
                 </div>
               </div>
@@ -228,7 +341,7 @@ const Hero = () => {
                 </div>
 
                 {/* Domek #1 */}
-                <div className={styles.ganttRow}>
+                <div className={`${styles.ganttRow} ${step === 2 && subPhase >= 2 ? styles.ganttRowFlash : ''}`}>
                   <span className={styles.ganttUnitCol}>Domek #1</span>
                   <div className={styles.ganttTrack}>
                     <div className={styles.ganttCellLines} aria-hidden="true">
@@ -236,7 +349,7 @@ const Hero = () => {
                     </div>
                     <div
                       className={`${styles.ganttBar} ${styles.barDirect} ${
-                        isConfirmed ? styles.barVisible : styles.barHidden
+                        isBarVisible ? styles.barDrawn : styles.barHidden
                       }`}
                       style={{ left: '20%', width: '62%' }}
                     >
@@ -284,13 +397,13 @@ const Hero = () => {
                     <svg width="14" height="9" viewBox="0 0 24 14" aria-hidden="true">
                       <polygon points="4,0 24,0 20,14 0,14" fill="#22c55e" />
                     </svg>
-                    Strona WWW
+                    WWW
                   </span>
                   <span>
                     <svg width="14" height="9" viewBox="0 0 24 14" aria-hidden="true">
                       <polygon points="4,0 24,0 20,14 0,14" fill="#3b82f6" />
                     </svg>
-                    Booking.com
+                    Booking
                   </span>
                   <span>
                     <svg width="14" height="9" viewBox="0 0 24 14" aria-hidden="true">
@@ -299,29 +412,48 @@ const Hero = () => {
                     Airbnb
                   </span>
                 </div>
-                <span className={`${styles.syncSummary} ${isSynced ? styles.syncSummaryDone : ''}`}>
-                  {isSynced ? 'Booking · Airbnb: 14–17 sie zablokowane' : 'Połączono: Booking · Airbnb'}
-                </span>
+
+                <div className={styles.portalChipsRow}>
+                  <span className={`${styles.portalStatusChip} ${isBookingLocked ? styles.portalChipLocked : ''}`}>
+                    <i style={{ backgroundColor: '#3B82F6' }} />
+                    Booking: {isBookingLocked ? 'zablokowano' : 'połączono'}
+                  </span>
+                  <span className={`${styles.portalStatusChip} ${isAirbnbLocked ? styles.portalChipLocked : ''}`}>
+                    <i style={{ backgroundColor: '#FF5A5F' }} />
+                    Airbnb: {isAirbnbLocked ? 'zablokowano' : 'połączono'}
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* Minimalist 4-step controls */}
+            {/* Minimalist 4-step controls with crisp 2px step progress bar */}
             <div className={styles.stepTabs} role="tablist" aria-label="Etapy rezerwacji">
-              {DEMO_STEPS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={step === item.id}
-                  className={`${styles.stepTab} ${step === item.id ? styles.stepTabActive : ''}`}
-                  onClick={() => {
-                    setStep(item.id);
-                    setIsPlaying(false);
-                  }}
-                >
-                  {item.shortLabel}
-                </button>
-              ))}
+              {DEMO_STEPS.map((item) => {
+                const isActive = step === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`${styles.stepTab} ${isActive ? styles.stepTabActive : ''}`}
+                    onClick={() => {
+                      setStep(item.id);
+                      setIsPlaying(false);
+                    }}
+                  >
+                    <span>{item.shortLabel}</span>
+                    {isActive && (
+                      <span
+                        key={`prog-${step}-${isPlaying}`}
+                        className={`${styles.stepProgressBar} ${
+                          isPlaying ? styles.stepProgressRunning : styles.stepProgressPaused
+                        }`}
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
