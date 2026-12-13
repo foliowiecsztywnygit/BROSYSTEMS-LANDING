@@ -32,7 +32,6 @@
 
 .active {
   border-color: var(--purple-dark);
-  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.08);
 }
 
 .accordionHeader {

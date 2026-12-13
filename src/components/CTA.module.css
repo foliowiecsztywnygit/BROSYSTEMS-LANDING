@@ -1,5 +1,5 @@
 .section {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F4F1FA 100%);
+  background-color: var(--bg);
   border-top: 1px solid var(--gray-mid);
 }
 
@@ -104,10 +104,10 @@
 /* Right: Quick Quote Form */
 .quoteCard {
   background: #FFFFFF;
-  border: 1.5px solid var(--purple-border);
-  border-radius: 20px;
+  border: 1px solid var(--gray-mid);
+  border-radius: 16px;
   padding: clamp(1.45rem, 3vw, 2rem);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 1rem;

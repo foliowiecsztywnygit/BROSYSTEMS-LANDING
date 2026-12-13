@@ -4,16 +4,14 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: rgba(250, 249, 252, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--gray-mid);
-  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  background-color: #09090B;
+  border-bottom: 1px solid #27272A;
+  transition: border-color 0.2s ease;
 }
 
 .scrolled {
-  background-color: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 6px 24px rgba(22, 22, 31, 0.06);
+  background-color: #09090B;
+  border-bottom-color: #3F3F46;
 }
 
 .navContainer {
@@ -31,24 +29,8 @@
   flex-shrink: 0;
 }
 
-.logoBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #16161F;
-  padding: 0.42rem 0.9rem;
-  border-radius: 10px;
-  box-shadow: 0 3px 12px rgba(22, 22, 31, 0.14);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.logo:hover .logoBadge {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
-}
-
 .logoImage {
-  height: 30px;
+  height: 36px;
   width: auto;
   display: block;
 }
@@ -60,14 +42,14 @@
 }
 
 .navLink {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--gray-dark);
-  transition: color 0.2s ease;
+  color: #D4D4D8;
+  transition: color 0.18s ease;
 }
 
 .navLink:hover {
-  color: var(--purple-dark);
+  color: #FFFFFF;
 }
 
 .navBtnWrapper {
@@ -81,26 +63,26 @@
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  padding: 0.65rem 0.95rem;
-  border-radius: 9px;
-  font-size: 0.92rem;
+  padding: 0.62rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: var(--text);
-  border: 1.5px solid var(--gray-mid);
-  background-color: var(--surface);
-  transition: var(--transition);
+  color: #FAFAFA;
+  border: 1px solid #3F3F46;
+  background-color: transparent;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .loginLink:hover {
-  border-color: var(--purple-dark);
-  color: var(--purple-dark);
-  background-color: var(--purple-soft);
+  border-color: #71717A;
+  background-color: #18181B;
+  color: #FFFFFF;
 }
 
 .navCta {
-  min-height: 44px;
-  padding: 0.62rem 1.2rem;
-  font-size: 0.92rem;
+  min-height: 42px;
+  padding: 0.58rem 1.15rem;
+  font-size: 0.9rem;
 }
 
 .hamburger {
@@ -110,9 +92,9 @@
   align-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--gray-mid);
-  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid #27272A;
+  background: #121215;
   cursor: pointer;
   gap: 5px;
 }
@@ -120,7 +102,7 @@
 .hamburgerLine {
   width: 20px;
   height: 2px;
-  background-color: var(--text);
+  background-color: #FAFAFA;
   border-radius: 2px;
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
@@ -159,13 +141,12 @@
     align-items: stretch;
     gap: 0.25rem;
     padding: 1.25rem;
-    background-color: #ffffff;
-    border-bottom: 1px solid var(--gray-mid);
-    box-shadow: var(--shadow-lg);
+    background-color: #09090B;
+    border-bottom: 1px solid #27272A;
     transform: translateY(-120%);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.28s ease, opacity 0.28s ease;
+    transition: transform 0.25s ease, opacity 0.25s ease;
   }
 
   .navLinksOpen {
@@ -176,12 +157,14 @@
 
   .navLink {
     padding: 0.85rem 0.75rem;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     border-radius: 8px;
+    color: #E4E4E7;
   }
 
   .navLink:hover {
-    background-color: var(--purple-soft);
+    background-color: #18181B;
+    color: #FFFFFF;
   }
 
   .navBtnWrapper {
@@ -190,7 +173,7 @@
     margin-left: 0;
     margin-top: 0.75rem;
     padding-top: 0.85rem;
-    border-top: 1px solid var(--gray-mid);
+    border-top: 1px solid #27272A;
   }
 
   .loginLink,
@@ -204,7 +187,7 @@
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(22, 22, 31, 0.35);
+    background: rgba(9, 9, 11, 0.5);
     z-index: 999;
     opacity: 0;
     pointer-events: none;
@@ -244,11 +227,11 @@
     align-items: center;
     justify-content: center;
     color: #ffffff;
-    box-shadow: 0 8px 20px rgba(22, 22, 31, 0.22);
+    box-shadow: 0 4px 12px rgba(9, 9, 11, 0.25);
   }
 
   .bubbleWhatsapp {
-    background-color: #16A34A;
+    background-color: #248E4E;
   }
 
   .bubblePhone {

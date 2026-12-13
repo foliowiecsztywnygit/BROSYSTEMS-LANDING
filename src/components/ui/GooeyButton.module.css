@@ -22,15 +22,12 @@
   background-color: var(--purple-dark);
   color: #ffffff;
   border-color: var(--purple-dark);
-  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.22);
 }
 
 .primary:hover {
   background-color: var(--purple-hover);
   border-color: var(--purple-hover);
   color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(109, 40, 217, 0.28);
 }
 
 .outline {

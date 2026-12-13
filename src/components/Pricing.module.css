@@ -38,7 +38,7 @@
 .cardFeatured {
   background: #FFFFFF;
   border: 2px solid var(--purple-dark);
-  box-shadow: 0 18px 42px -15px rgba(109, 40, 217, 0.2);
+  box-shadow: var(--shadow-sm);
 }
 
 .cardTop {

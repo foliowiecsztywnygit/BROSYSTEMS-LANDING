@@ -48,9 +48,7 @@ const Navbar = () => {
       >
         <div className={`container ${styles.navContainer}`}>
           <Link to="/" className={styles.logo} onClick={closeMenu} aria-label="BroSystems — Strona główna">
-            <span className={styles.logoBadge}>
-              <img src="/logo.png" alt="BroSystems" className={styles.logoImage} />
-            </span>
+            <img src="/logo.png" alt="BroSystems" className={styles.logoImage} />
           </Link>
 
           <button

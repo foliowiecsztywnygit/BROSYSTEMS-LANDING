@@ -23,10 +23,9 @@
   --purple-hover: #5B21B6;
   --purple-soft: #F3EEFF;
   --purple-border: #DDD6FE;
-  --purple-glow: rgba(109, 40, 217, 0.14);
 
   /* Semantic Hospitality Accents (aligned with brosystems-network UI) */
-  --green: #16803C;
+  --green: #248E4E;
   --green-soft: #ECFDF3;
   --green-border: #BBF7D0;
   --amber: #B45309;
@@ -59,17 +58,18 @@
   /* Typography — Geist Variable + Manrope (crisp Polish legibility for 50+ audience) */
   --font-heading: 'Geist Variable', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Spacing & Layout */
   --section-padding: clamp(3.75rem, 7vw, 6.25rem);
   --container-width: 1200px;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(22, 22, 31, 0.05);
-  --shadow-md: 0 10px 30px -10px rgba(22, 22, 31, 0.08), 0 2px 6px rgba(22, 22, 31, 0.04);
-  --shadow-lg: 0 20px 50px -15px rgba(45, 24, 96, 0.12), 0 4px 12px rgba(22, 22, 31, 0.05);
+  /* Elevation — neutral, crisp, zero colored glow */
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 6px 20px rgba(9, 9, 11, 0.06);
+  --shadow-lg: 0 12px 32px rgba(9, 9, 11, 0.08);
 
-  --transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 * {
