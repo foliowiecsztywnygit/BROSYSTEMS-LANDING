@@ -1,67 +1,28 @@
-import { useScrollReveal } from '../hooks/useScrollReveal';
-import SectionSubtitle from './ui/SectionSubtitle';
 import styles from './Partners.module.css';
 
-const basePartners = [
-  { name: "Beds24", img: "/tech_partners_white/beds24.svg", colorImg: "/tech_partners/beds24.svg" },
-  { name: "Stripe", img: "/tech_partners_white/stripe.svg", colorImg: "/tech_partners/stripe.svg" },
-  { name: "Booking.com", img: "/tech_partners_white/booking.png", colorImg: "/tech_partners/booking.png" },
-  { name: "Airbnb", img: "/tech_partners_white/airbnb.svg", colorImg: "/tech_partners/airbnb.svg" },
-  { name: "Google Ads", img: "/tech_partners_white/google_ads.png", colorImg: "/tech_partners/google_ads.png" },
-  { name: "Google Search Console", img: "/tech_partners_white/google_search_console.png", colorImg: "/tech_partners/google_search_console.png" }
+const integrations = [
+  { name: 'Booking.com', mode: 'API i iCal', color: '#003580' },
+  { name: 'Airbnb', mode: 'API i iCal', color: '#E11D48' },
+  { name: 'Nocowanie.pl', mode: 'API i iCal', color: '#EA580C' },
+  { name: 'Slowhop', mode: '2-way iCal', color: '#B45309' },
+  { name: 'AlohaCamp', mode: '2-way iCal', color: '#15803D' },
+  { name: 'Expedia', mode: 'Pełne API', color: '#1D4ED8' },
+  { name: 'BLIK · P24 · Karty', mode: 'Stripe Connect', color: '#6D28D9' },
 ];
 
-// Dwa zestawy wystarczają do płynnej pętli, a zmniejszają liczbę renderowanych logotypów.
-const partners = [...basePartners, ...basePartners];
-
 const Partners = () => {
-  const revealRef = useScrollReveal();
-
   return (
-    <section className={`section ${styles.partners}`} ref={revealRef}>
+    <section className={styles.strip} aria-label="Współpracujące portale i płatności">
       <div className={`container ${styles.container}`}>
-        <div className={`${styles.header} reveal fade-in`}>
-          <SectionSubtitle>Narzędzia i Integracje</SectionSubtitle>
-          <h2 className={`heading-lg ${styles.title}`}>Partnerzy Techniczni</h2>
-          <h3 className={`subtitle ${styles.subtitle}`}>Żeby było wiadomo, że jesteśmy na serio.</h3>
-        </div>
-
-        <div className={`${styles.marqueeWrapper} reveal fade-in delay-100`}>
-          <div className={styles.marquee}>
-            <div className={styles.marqueeGroup}>
-              {partners.map((partner, index) => (
-                <div key={index} className={styles.partnerItem}>
-                  {partner.img ? (
-                    <div className={styles.imageWrapper}>
-                      <img src={partner.img} alt={partner.name} className={`${styles.partnerLogo} ${styles.whiteLogo}`} loading="lazy" decoding="async" />
-                      {partner.colorImg && (
-                        <img src={partner.colorImg} alt="" aria-hidden="true" className={`${styles.partnerLogo} ${styles.colorLogo}`} loading="lazy" decoding="async" />
-                      )}
-                    </div>
-                  ) : (
-                    <span className={styles.partnerName}>{partner.name}</span>
-                  )}
-                </div>
-              ))}
+        <p className={styles.label}>Współpracujemy z portalami i płatnościami, z których już korzystasz:</p>
+        <div className={styles.grid}>
+          {integrations.map((item) => (
+            <div key={item.name} className={styles.item}>
+              <span className={styles.dot} style={{ backgroundColor: item.color }} aria-hidden="true" />
+              <strong>{item.name}</strong>
+              <span className={styles.mode}>{item.mode}</span>
             </div>
-            {/* Duplikujemy grupę, aby zapewnić nieskończoną animację bez przeskoku */}
-            <div className={styles.marqueeGroup} aria-hidden="true">
-              {partners.map((partner, index) => (
-                <div key={`dup-${index}`} className={styles.partnerItem}>
-                  {partner.img ? (
-                    <div className={styles.imageWrapper}>
-                      <img src={partner.img} alt="" aria-hidden="true" className={`${styles.partnerLogo} ${styles.whiteLogo}`} loading="lazy" decoding="async" />
-                      {partner.colorImg && (
-                        <img src={partner.colorImg} alt="" aria-hidden="true" className={`${styles.partnerLogo} ${styles.colorLogo}`} loading="lazy" decoding="async" />
-                      )}
-                    </div>
-                  ) : (
-                    <span className={styles.partnerName}>{partner.name}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

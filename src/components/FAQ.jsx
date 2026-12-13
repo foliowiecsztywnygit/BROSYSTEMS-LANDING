@@ -1,80 +1,88 @@
 import { useState } from 'react';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { Plus, Minus } from 'lucide-react';
 import SectionSubtitle from './ui/SectionSubtitle';
 import styles from './FAQ.module.css';
 
 const faqs = [
   {
-    question: 'Czy taka strona realnie pomaga zdobywać więcej rezerwacji z własnej strony?',
-    answer: 'Tak, ale tylko wtedy, gdy nie jest zwykłą wizytówką. Strona musi jasno pokazywać ofertę, szybko działać na telefonie i prowadzić do kontaktu albo rezerwacji bez zbędnych kroków. Właśnie pod to projektuję układ i najważniejsze miejsca na stronie.'
+    question: 'Czy poradzę sobie z obsługą systemu, jeśli nie znam się na komputerach?',
+    answer:
+      'Tak. System projektujemy tak, aby codzienna praca zajmowała kilka kliknięć — na komputerze albo w telefonie (jak zwykła aplikacja). Całą wstępną konfigurację pokoi, cenników i połączeń z portalami wykonujemy za Ciebie, a potem spokojnie pokazujemy obsługę krok po kroku.',
   },
   {
-    question: 'Czy mogę przebudować obecną stronę obiektu, czy trzeba robić wszystko od zera?',
-    answer: 'W wielu przypadkach da się wykorzystać obecną treść, zdjęcia i strukturę oferty, ale sam układ, komunikaty i ścieżkę kontaktu trzeba przeprojektować. Na początku sprawdzam, co warto zachować, a co dziś blokuje zapytania i rezerwacje.'
+    question: 'Czy muszę rezygnować z Booking.com, Airbnb albo Nocowanie.pl?',
+    answer:
+      'Absolutnie nie. Portale nadal mogą pracować na Twój obiekt i przyprowadzać nowych gości. BroSystems spina wszystkie kalendarze w jeden terminarz: gdy ktoś zarezerwuje przez Twoją stronę, daty blokują się na portalach (przez pełne API albo dwukierunkowy iCal). Stopniowo coraz większa część gości rezerwuje bezpośrednio u Ciebie bez prowizji portali.',
   },
   {
-    question: 'Jakie elementy są obowiązkowe na skutecznej stronie pensjonatu, willi albo apartamentów?',
-    answer: 'Najważniejsze są: przejrzysta oferta noclegów, mocna galeria, widoczne CTA, prosty kontakt na telefonie, informacje o lokalizacji i atrakcjach oraz możliwość przejścia do rezerwacji bezpośredniej. Dopiero później liczą się ozdobniki.'
+    question: 'Czym różni się pakiet Start iCal (130 zł/msc) od pełnego systemu z API?',
+    answer:
+      'Pakiet Start iCal za 130 zł/msc jest stworzony dla mniejszych obiektów (do 5 pokoi lub domków): dostajesz własny formularz rezerwacji z płatnością BLIK/przelewem, terminarz, kartę meldunkową oraz dwukierunkową synchronizację dostępności (zajęte/wolne) z Booking, Airbnb, Slowhop, AlohaCamp czy Nocowanie.pl. Pełne API (wyceniane indywidualnie) synchronizuje dodatkowo ceny, minimalną długość pobytu, restrykcje oraz skrzynkę wiadomości w czasie rzeczywistym — idealne powyżej 5 pokoi.',
   },
   {
-    question: 'Czy wdrażasz Hotres, Roomadmin albo inne systemy rezerwacji?',
-    answer: 'Nie wdrażamy gotowców. Tworzymy dla Ciebie dedykowany, autorski Channel Manager na niezawodnym API Beds24. Dzięki temu nie płacisz prowizji od rezerwacji, masz synchronizację na żywo z Booking/Airbnb, a system i strona są w 100% Twoją własnością.'
+    question: 'Co z rezerwacjami, które mam już zapisane w zeszycie lub na Bookingu?',
+    answer:
+      'Nic nie zginie. Przed startem sprzedaży pomagamy zaimportować istniejące rezerwacje z portali oraz wpisać Twoje obecne terminy z zeszytu. Dodatkowo przed włączeniem synchronizacji przechodzimy 4-etapowe sprawdzenie mapowania i cen, żeby uniknąć pomyłek.',
   },
   {
-    question: 'Czy taka strona pomoże obiektowi być lepiej widocznym na Zakopane, Szczyrk i Podhale?',
-    answer: 'Tak. Fundament buduję pod widoczność lokalną: odpowiednie treści, układ sekcji, szybkość działania i jasne informacje o lokalizacji. Dzięki temu strona lepiej pracuje na osoby, które szukają noclegu właśnie w Twojej okolicy.'
+    question: 'Jak działają płatności i co oznacza gwiazdka przy „0% prowizji od rezerwacji*”?',
+    answer:
+      'Nie pobieramy prowizji od pobytu (w odróżnieniu od 15–18% na portalach pośredniczących). Możesz przyjmować tradycyjne przelewy na swoje konto lub płatności na miejscu z opłatą 0 zł. Jeśli włączysz szybkie płatności online przez Stripe Connect (BLIK, karta, Przelewy24), pobierana jest jedynie 1% opłaty technologicznej oraz standardowa opłata operatora Stripe — szczegóły są jawnie opisane w Regulaminie.',
   },
   {
-    question: 'Ile trwa wdrożenie i czego potrzebujesz ode mnie na start?',
-    answer: 'Po stronie właściciela obiektu najważniejsze są materiały: logo, zdjęcia, oferta, dane kontaktowe i informacja, jak dziś wygląda proces rezerwacji. Resztę porządkujemy wspólnie. Czas wdrożenia zależy od zakresu, ale już na początku rozbijam projekt na konkretne etapy.'
-  }
+    question: 'Mam już stronę internetową — czy muszę robić nową, żeby mieć system BroSystems?',
+    answer:
+      'Nie musisz. Nasz formularz rezerwacji możemy podpiąć pod Twoją obecną stronę (przez przycisk „Rezerwuj” lub wbudowany kalendarz) albo uruchomić pod dedykowanym linkiem. Jeśli jednak obecna strona słabo działa na telefonach i nie generuje zapytań, przygotujemy indywidualną wycenę nowej strony wraz z systemem.',
+  },
 ];
 
 const FAQ = () => {
-  const revealRef = useScrollReveal();
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggleAccordion = (index) => {
-    setOpenIndex(openIndex === index ? -1 : index);
+    setOpenIndex((prev) => (prev === index ? -1 : index));
   };
 
   return (
-    <section id="faq" className={`section ${styles.faqSection}`} ref={revealRef}>
+    <section id="faq" className={`section ${styles.faqSection}`}>
       <div className="container">
         <div className={styles.header}>
-          <SectionSubtitle>Odpowiedzi na pytania przed startem</SectionSubtitle>
-          <h2 className={`heading-lg ${styles.title}`}>Pytania, które najczęściej zadają właściciele obiektów noclegowych</h2>
+          <SectionSubtitle>Najczęstsze pytania</SectionSubtitle>
+          <h2 className={`heading-lg ${styles.title}`}>
+            Konkretne odpowiedzi przed rozmową
+          </h2>
           <p className={styles.lead}>
-            Zanim podejmiesz decyzję, warto uporządkować to, co realnie wpływa na sprzedaż: telefon, wygodę dla gościa, system rezerwacji i to, jak łatwo znaleźć obiekt w Google.
+            Zebraliśmy pytania, które najczęściej zadają nam właściciele pensjonatów, willi i domków.
           </p>
         </div>
-        
+
         <div className={styles.accordionContainer}>
-          {faqs.map((faq, index) => (
-            <div 
-              key={index} 
-              className={`${styles.accordionItem} ${openIndex === index ? styles.active : ''}`}
-            >
-              <button 
-                className={styles.accordionHeader} 
-                onClick={() => toggleAccordion(index)}
-                aria-expanded={openIndex === index}
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div
+                key={faq.question}
+                className={`${styles.accordionItem} ${isOpen ? styles.active : ''}`}
               >
-                <h3 className={styles.question}>{faq.question}</h3>
-                <span className={styles.icon}>
-                  {openIndex === index ? '−' : '+'}
-                </span>
-              </button>
-              <div 
-                className={styles.accordionBody}
-                style={{ maxHeight: openIndex === index ? '700px' : '0' }}
-              >
-                <div className={styles.answer}>
-                  <p>{faq.answer}</p>
-                </div>
+                <button
+                  type="button"
+                  className={styles.accordionHeader}
+                  onClick={() => toggleAccordion(index)}
+                  aria-expanded={isOpen}
+                >
+                  <h3 className={styles.question}>{faq.question}</h3>
+                  <span className={styles.icon} aria-hidden="true">
+                    {isOpen ? <Minus size={18} /> : <Plus size={18} />}
+                  </span>
+                </button>
+                {isOpen && (
+                  <div className={styles.answer}>
+                    <p>{faq.answer}</p>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

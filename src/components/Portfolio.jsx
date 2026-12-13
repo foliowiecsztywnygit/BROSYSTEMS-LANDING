@@ -1,252 +1,228 @@
-import { useState } from 'react';
-import { useScrollReveal } from '../hooks/useScrollReveal';
-import GooeyButton from './ui/GooeyButton';
+import { ExternalLink, Quote, Check, TrendingUp } from 'lucide-react';
 import SectionSubtitle from './ui/SectionSubtitle';
+import GooeyButton from './ui/GooeyButton';
 import styles from './Portfolio.module.css';
 
-const projects = [
+const otherProjects = [
   {
-    id: 8,
     title: 'Willa Bielik',
-    label: 'PRZEJRZYSTA OFERTA I BEZPOŚREDNIE REZERWACJE',
-    description: 'Celem było stworzenie czytelnej przestrzeni, w której goście mogą wygodnie zapoznać się z układem pokoi i dokonać rezerwacji, z pominięciem zewnętrznych portali i wysokich prowizji.',
-    categories: ['Willa', 'Rezerwacje', 'UX/UI'],
-    highlights: [
-      'poukładana struktura pokoi z naciskiem na zdjęcia i udogodnienia',
-      'prostsza ścieżka rezerwacji z przejrzystym kalendarzem online',
-      'nowoczesny i responsywny design dopasowany do smartfonów'
-    ],
-    image: '/willabielik.png',
+    location: 'Karpacz, Karkonosze',
+    summary: 'Czytelna prezentacja pokoi i prosty kalendarz rezerwacji bezpośrednich dopasowany do telefonów.',
+    image: '/willabielik.webp',
     link: 'https://willa-bielik.pl',
-    scale: 1.0
   },
   {
-    id: 9,
     title: 'Dom w Bieszczadach nad Rzeką',
-    label: 'KLIMATYCZNY OBIEKT Z WYRAZISTYM CHARAKTEREM',
-    description: 'Celem było oddanie unikalnego, spokojnego klimatu miejsca przy jednoczesnym dostarczeniu zautomatyzowanego narzędzia, które płynnie prowadzi klienta od zdjęć do decyzji o pobycie.',
-    categories: ['Bieszczady', 'Dom nad rzeką', 'Klimat'],
-    highlights: [
-      'wyraźna ekspozycja największych atutów obiektu i bliskości natury',
-      'intuicyjna nawigacja skracająca proces bezpośredniej rezerwacji',
-      'bardziej premium odbiór całej oferty dopasowany do charakteru miejsca'
-    ],
-    image: '/zamek.png',
+    location: 'Bieszczady',
+    summary: 'Klimatyczna strona obiektu nad rzeką z szybką ścieżką wyboru terminu i rezerwacji bez pośredników.',
+    image: '/zamek.webp',
     link: 'https://domwbieszczadachnadrzeka.pl',
-    scale: 1.0
   },
   {
-    id: 7,
-    title: 'DZIANISZ N°54',
-    label: 'ELEGANCKA WIZYTÓWKA KOMPLEKSU DOMKÓW',
-    description: 'Celem było stworzenie eleganckiej wizytówki obiektu, która w uporządkowany sposób prezentuje ogromną przestrzeń domków (160m²) oraz ich atuty lokalizacyjne, tak aby użytkownik płynnie przeszedł od oglądania zdjęć i inspiracji do decyzji o rezerwacji.',
-    categories: ['Dzianisz', 'Kompleks domków', 'Premium Design'],
-    highlights: [
-      'mocna ekspozycja klimatycznych wnętrz i luksusowego standardu',
-      'czytelna prezentacja kluczowych odległości i pobliskich atrakcji (termy, stoki)',
-      'nowoczesny i minimalistyczny design budujący premium odbiór kompleksu'
-    ],
-    image: '/osadadzianiszn54.png',
+    title: 'Osada Dzianisz N°54',
+    location: 'Dzianisz k. Zakopanego',
+    summary: 'Wizytówka kompleksu przestronnych domków 160 m² z jasną prezentacją udogodnień i odległości do atrakcji.',
+    image: '/osadadzianiszn54.webp',
     link: 'https://osadadzianiszn54.pl',
-    scale: 1.0
   },
   {
-    id: 3,
-    title: 'Willa Szymkówka',
-    label: 'Willa z dużą galerią i wyraźnym CTA',
-    description: 'Celem było uporządkowanie prezentacji obiektu, zdjęć i najważniejszych informacji tak, aby użytkownik szybciej przeszedł od oglądania willi do kontaktu i decyzji o rezerwacji.',
-    categories: ['Willa', 'Galeria', 'Konwersja mobilna'],
-    highlights: [
-      'mocna ekspozycja zdjęć i standardu obiektu',
-      'prostsza ścieżka kontaktu dla użytkownika mobilnego',
-      'bardziej premium odbiór całej oferty'
-    ],
-    caseStudy: {
-      title: "🔥 Efekty po zmianach",
-      text: "Wyniki z Google po zaledwie 2,5 miesiąca od odpalenia nowej strony. Bez złotówki wydanej na płatne reklamy - po prostu dobrze zrobiona strona, która przyciąga gości.",
-      metrics: [
-        { value: "5,6 tys.", label: "wyświetleń w Google" },
-        { value: "182", label: "kliknięć w stronę" },
-        { value: "2.6", label: "średnia pozycja" }
-      ]
-    },
-    image: '/willaszymkowka.png',
-    link: 'https://willaszymkowka.pl',
-    scale: 1.0
-  },
-  {
-    id: 6,
-    title: 'CICHA PRZYSTAŃ DZIANISZ',
-    label: 'KOMPLEKS TRZECH LUKSUSOWYCH DOMKÓW Z WIDOKIEM NA TATRY',
-    description: 'Projekt zorientowany na budowanie niezależności od portali OTA i maksymalizację bezpośrednich zapytań o rezerwację dla kompleksu trzech domków. Zastosowano elegancką estetykę premium, która płynnie łączy tradycyjny góralski klimat z nowoczesnym minimalizmem.',
-    categories: ['DZIANISZ', 'WYNAJEM DOMKÓW', 'UX/UI & CRO'],
-    highlights: [
-      'architektura pod rezerwacje bezpośrednie (zero prowizji)',
-      'autorska, responsywna galeria zdjęć z systemem płynnego filtrowania',
-      'idealne zachowanie na mobile i angażujące mikroanimacje (Framer Motion)'
-    ],
-    image: '/cichaprzystandzianisz.png',
+    title: 'Cicha Przystań Dzianisz',
+    location: 'Dzianisz, Podhale',
+    summary: 'Strona dla kompleksu domków z balią i sauną zaprojektowana pod bezpośrednie rezerwacje gości.',
+    image: '/cichaprzystandzianisz.webp',
     link: 'https://cichaprzystandzianisz.pl',
-    scale: 1.0
   },
   {
-    id: 1,
     title: 'Tatrzański Wierch',
-    label: 'Kameralna agroturystyka z widokiem na Tatry',
-    description: 'Projekt zorientowany na maksymalizację konwersji z użyciem technologii spaceru 360° i budowanie niezależności od portali OTA. Zastosowano estetykę alpine luxury z góralskimi akcentami w nowoczesnym wydaniu.',
-    categories: ['Bańska Wyżna', 'Agroturystyka', 'CRO & SEO'],
-    highlights: [
-      'architektura pod rezerwacje bezpośrednie (zero prowizji)',
-      'spacer 360°',
-      'idealne zachowanie na mobile (RWD, typografia clamp)'
-    ],
-    image: '/tatrzanski-wierch.png',
+    location: 'Bańska Wyżna, Podhale',
+    summary: 'Kameralna agroturystyka z widokiem na Tatry, spacerem 360° i wygodnym kontaktem z telefonu.',
+    image: '/tatrzanski-wierch.webp',
     link: 'https://tatrzanski-wierch.pl',
-    scale: 1.0
   },
   {
-    id: 2,
-    title: 'Domki na Zrąbku pod gubałówką',
-    label: 'Domki premium pod Zakopanem',
-    description: 'Projekt dla obiektu nastawionego na ruch turystyczny z Podhala. Strona miała połączyć klimat miejsca z prostą drogą do sprawdzenia dostępności i kontaktu bez przechodzenia przez pośredników.',
-    categories: ['Zakopane', 'Domki', 'Roomadmin'],
-    highlights: [
-      'czytelny układ oferty noclegowej na telefonie',
-      'szybkie przejście do sprawdzenia terminu',
-      'estetyka dopasowana do charakteru obiektu'
-    ],
-    image: '/domkinazrabku.png',
+    title: 'Domki na Zrąbku',
+    location: 'Nowe Bystre / Pod Gubałówką',
+    summary: 'Przejrzysta strona dla domków z balią ogrodową skracająca drogę od zdjęć do sprawdzenia wolnego terminu.',
+    image: '/domkinazrabku.webp',
     link: 'https://domkinazrabku.pl',
-    scale: 1.0
   },
-  {
-    id: 4,
-    title: 'Willa Rysy',
-    label: 'Obiekt noclegowy z góralskim charakterem',
-    description: 'Tutaj nacisk poszedł w połączenie lokalnego klimatu z nowoczesnym, czytelnym interfejsem. Strona miała budować zaufanie i pomagać gościowi szybko ocenić, czy to miejsce jest dla niego.',
-    categories: ['Podhale', 'Willa', 'Wizerunek obiektu'],
-    highlights: [
-      'spójny styl dopasowany do regionu',
-      'czytelna prezentacja oferty i wnętrz',
-      'lepsze pierwsze wrażenie przed kontaktem'
-    ],
-    image: '/willarysy.png',
-    link: 'https://willa-rysy.pl',
-    scale: 1.0
-  },
-  {
-    id: 5,
-    title: 'Willa 14',
-    label: 'Minimalistyczna strona dla obiektu górskiego',
-    description: 'Projekt skupiony na prostocie, szybkim odbiorze oferty i mocnym CTA. To dobry przykład, że obiekt nie potrzebuje przeładowanej strony, jeśli najważniejsze decyzje użytkownika są dobrze poprowadzone.',
-    categories: ['Willa górska', 'Minimalizm', 'CTA'],
-    highlights: [
-      'uproszczona ścieżka decyzji dla gościa',
-      'lekki układ wspierający czytelność',
-      'design, który nie odciąga od kontaktu'
-    ],
-    image: '/willa-14.png',
-    link: 'https://willa-14.pl',
-    scale: 1.0
-  }
 ];
 
 const Portfolio = () => {
-  const revealRef = useScrollReveal();
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const nextProject = () => {
-    setCurrentIndex((prev) => (prev + 1) % projects.length);
-  };
-
-  const prevProject = () => {
-    setCurrentIndex((prev) => (prev - 1 + projects.length) % projects.length);
-  };
-
-  const currentProject = projects[currentIndex];
-
   return (
-    <section id="portfolio" className={`section ${styles.portfolio}`} ref={revealRef}>
-      <div className={`container ${styles.container}`}>
-
-        <div className={`${styles.header} reveal fade-in`}>
-          <div className={styles.headerLeft}>
-            <SectionSubtitle>Realizacje z branży noclegowej</SectionSubtitle>
-            <h2 className={`heading-lg ${styles.title}`}>Przykłady stron, które porządkują ofertę i wspierają rezerwacje bezpośrednie</h2>
-            <p className={styles.lead}>
-              Pokazuję tutaj projekty z obiektów noclegowych, bo to właśnie ten typ wdrożeń chcę najmocniej rozwijać: strony czytelne, szybkie i przygotowane pod decyzję rezerwacyjną.
-            </p>
-          </div>
-
-          <div className={styles.navigation}>
-            <button className={styles.navButton} onClick={prevProject} aria-label="Poprzedni projekt">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-            </button>
-            <button className={styles.navButton} onClick={nextProject} aria-label="Następny projekt">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
-            </button>
-          </div>
+    <section id="portfolio" className={`section ${styles.section}`}>
+      <div className="container">
+        <div className={styles.header}>
+          <SectionSubtitle>Case Study i Realizacje</SectionSubtitle>
+          <h2 className={`heading-lg ${styles.title}`}>
+            Konkretne wdrożenia i wyniki obiektów, które już działają
+          </h2>
+          <p className={styles.lead}>
+            Nie pokazujemy pustych obietnic. Zobacz, jak nasz system i strony WWW sprawdzają się
+            u właścicieli domków, willi i apartamentów w Polsce oraz za granicą.
+          </p>
         </div>
 
-        {/* Kontener karuzeli przeładowujący się animacją na podstawie ID projektu */}
-        <div className={`${styles.carousel} reveal fade-in delay-100`} key={currentProject.id}>
-          <div className={styles.imageColumn}>
-            {currentProject.image ? (
-              <img
-                src={currentProject.image}
-                alt={currentProject.title}
-                className={styles.image}
-                loading="lazy"
-                decoding="async"
-                fetchPriority="low"
-                width="1600"
-                height="1000"
-                style={{ transform: `scale(${currentProject.scale || 1})` }}
-              />
-            ) : (
-              <div className={styles.placeholder}>Brak zdjęcia mockupu</div>
-            )}
+        {/* ── FLAGSHIP CASE STUDY: MŁYNÓWKA (pieniny-sardynia.pl) ── */}
+        <article className={styles.flagshipCard}>
+          <div className={styles.flagshipMedia}>
+            <span className={styles.caseBadge}>Wyróżnione Case Study · Pieniny &amp; Sardynia</span>
+            <img
+              src="/mlynowka-screen.webp"
+              alt="Strona internetowa Młynówka — Domek przy Młynie (pieniny-sardynia.pl)"
+              className={styles.flagshipImg}
+              loading="lazy"
+              width="1400"
+              height="875"
+            />
           </div>
 
-          <div className={styles.contentColumn}>
-            <div className={styles.categories}>
-              {currentProject.categories.map((cat, i) => (
-                <span key={i} className={styles.categoryTag}>{cat}</span>
-              ))}
-            </div>
+          <div className={styles.flagshipContent}>
+            <h3 className={styles.flagshipTitle}>
+              Młynówka — Domek przy Młynie: pierwsza opłacona rezerwacja za 2 400 zł w niecały miesiąc od startu
+            </h3>
 
-            <p className={styles.projectLabel}>{currentProject.label}</p>
-            <h3 className={styles.projectTitle}>{currentProject.title}</h3>
-            <p className={styles.projectDescription}>{currentProject.description}</p>
+            <p className={styles.flagshipText}>
+              Właściciel obiektu w Krościenku nad Dunajcem potrzebował wiarygodnej strony oraz prostego systemu
+              rezerwacji bezpośrednich, który połączy sprzedaż domku w Pieninach i apartamentu na Sardynii
+              (<em>Il Dolce Tramonto</em>) w jednym panelu — bez prowizji oddawanej portalom i z pełną
+              synchronizacją z Booking.com.
+            </p>
 
-            <ul className={styles.highlights}>
-              {currentProject.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
+            <ul className={styles.flagshipBullets}>
+              <li>
+                <Check size={16} />
+                Dwuobiektowa strona w 4 językach (PL / EN / IT / DE) z natychmiastowym wyborem terminu
+              </li>
+              <li>
+                <Check size={16} />
+                System rezerwacji BroSystems z płatnością online (karta / BLIK) i 0% prowizji portali*
+              </li>
+              <li>
+                <Check size={16} />
+                Dwukierunkowa synchronizacja dostępności i cen z Booking.com w jednym terminarzu
+              </li>
             </ul>
 
-            {currentProject.caseStudy && (
-              <div className={styles.caseStudy}>
-                <h4 className={styles.caseStudyTitle}>{currentProject.caseStudy.title}</h4>
-                <p className={styles.caseStudyText}>{currentProject.caseStudy.text}</p>
-                <div className={styles.metricsRow}>
-                  {currentProject.caseStudy.metrics.map((metric, i) => (
-                    <div key={i} className={styles.metric}>
-                      <span className={styles.metricValue}>{metric.value}</span>
-                      <span className={styles.metricLabel}>{metric.label}</span>
-                    </div>
-                  ))}
-                </div>
+            <div className={styles.metricsGrid}>
+              <div className={styles.metricBox}>
+                <strong>&lt; 30 dni</strong>
+                <span>od startu strony do 1. rezerwacji WWW</span>
               </div>
-            )}
+              <div className={styles.metricBox}>
+                <strong>2 400 zł</strong>
+                <span>opłacone online z góry przez gościa</span>
+              </div>
+              <div className={styles.metricBox}>
+                <strong>~400 zł</strong>
+                <span>zaoszczędzonej prowizji już na 1. pobycie</span>
+              </div>
+            </div>
 
-            <div className={styles.actions}>
-              <GooeyButton variant="outline" href={currentProject.link}>Zobacz stronę klienta</GooeyButton>
-              <GooeyButton variant="outline" href="/#kontakt">Chcę podobne wdrożenie</GooeyButton>
+            <blockquote className={styles.quoteBox}>
+              <Quote size={18} className={styles.quoteIcon} aria-hidden="true" />
+              <div>
+                <p>„Dobry wieczór Panie Krzysztofie. Wpadła pierwsza rezerwacja przez stronę.”</p>
+                <footer>— <strong>Kamil Stasiowski</strong>, właściciel Młynówki (pieniny-sardynia.pl)</footer>
+              </div>
+            </blockquote>
+
+            <div className={styles.flagshipActions}>
+              <GooeyButton href="/#kontakt" variant="primary">
+                Chcę podobne wdrożenie
+              </GooeyButton>
+              <a
+                href="https://pieniny-sardynia.pl"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.externalLink}
+              >
+                Zobacz stronę na żywo
+                <ExternalLink size={15} />
+              </a>
             </div>
           </div>
+        </article>
+
+        {/* ── SECOND FEATURED CASE STUDY: WILLA SZYMKÓWKA ── */}
+        <article className={styles.secondaryCase}>
+          <div className={styles.secondaryContent}>
+            <span className={styles.secondaryBadge}>
+              <TrendingUp size={14} /> Wyniki z wyszukiwarki Google · Zakopane
+            </span>
+            <h3>Willa Szymkówka — widoczność w Google bez złotówki na reklamy</h3>
+            <p>
+              Uporządkowaliśmy prezentację pokoi, galerię i ścieżkę kontaktu na telefonie oraz wdrożyliśmy
+              fundament pod wyszukiwarkę Google. Już po 2,5 miesiąca strona zaczęła regularnie przyciągać
+              gości szukających noclegu blisko Doliny Strążyskiej.
+            </p>
+            <div className={styles.secondaryMetrics}>
+              <div>
+                <strong>5,6 tys.</strong>
+                <span>wyświetleń w Google w 2,5 mies.</span>
+              </div>
+              <div>
+                <strong>182</strong>
+                <span>kliknięcia w stronę (0 zł na reklamy)</span>
+              </div>
+              <div>
+                <strong>2.6</strong>
+                <span>średnia pozycja na wybrane frazy</span>
+              </div>
+            </div>
+            <a
+              href="https://willaszymkowka.pl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.externalLink}
+            >
+              Odwiedź willaszymkowka.pl <ExternalLink size={15} />
+            </a>
+          </div>
+          <div className={styles.secondaryMedia}>
+            <img
+              src="/willaszymkowka.webp"
+              alt="Strona internetowa Willa Szymkówka w Zakopanem"
+              loading="lazy"
+              width="1200"
+              height="960"
+            />
+          </div>
+        </article>
+
+        {/* ── CLEAN GRID OF OTHER IMPLEMENTATIONS ── */}
+        <div className={styles.gridIntro}>
+          <h3>Wybrane pozostałe wdrożenia w branży noclegowej</h3>
         </div>
 
+        <div className={styles.projectsGrid}>
+          {otherProjects.map((project) => (
+            <article key={project.title} className={styles.projectCard}>
+              <div className={styles.projectThumb}>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  width="1200"
+                  height="960"
+                />
+              </div>
+              <div className={styles.projectBody}>
+                <span className={styles.projectLocation}>{project.location}</span>
+                <h4>{project.title}</h4>
+                <p>{project.summary}</p>
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.cardLink}
+                >
+                  Zobacz stronę <ExternalLink size={14} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,337 +1,261 @@
 .navbar {
   position: fixed;
-  top: 36px; /* Offset na wysokość TopBara */
+  top: 38px;
   left: 0;
-  width: 100%;
-  z-index: 100;
-  padding: 0.6rem 0;
-  transition: background-color 0.3s ease, border-bottom 0.3s ease, backdrop-filter 0.3s ease, top 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.navbar.hidden {
-  transform: translateY(-100%);
-}
-
-.navbar.scrolled {
-  background: rgba(10, 10, 10, 0.85); /* Dark mode navbar background */
-  backdrop-filter: blur(10px);
+  right: 0;
+  z-index: 1000;
+  background-color: rgba(250, 249, 252, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--gray-mid);
-  top: 0; /* Navbar dokleja się do samej góry po scrollu */
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-/* When mobile menu is open, always show navbar and force dark background */
-.navbar.menuOpen {
-  transform: translateY(0) !important;
-  background: rgba(10, 10, 10, 0.97);
-  backdrop-filter: blur(16px);
-  top: 0;
+.scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 24px rgba(22, 22, 31, 0.06);
 }
 
 .navContainer {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+  gap: 1.5rem;
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brandLockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brandIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.25);
+  border-radius: 8px;
+}
+
+.brandText {
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.brandAccent {
+  color: var(--purple-dark);
+}
+
+.navLinks {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
+  gap: 1.6rem;
 }
 
-.logoImage {
-  height: 52px;
-  width: auto;
-  object-fit: contain;
-  /* usunięto filter: invert(1), bo w dark mode chcemy białe logo natywnie */
+.navLink {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--gray-dark);
+  transition: color 0.2s ease;
 }
 
-/* ============================
-   Hamburger button (mobile only)
-   ============================ */
+.navLink:hover {
+  color: var(--purple-dark);
+}
+
+.navBtnWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-left: 0.5rem;
+}
+
+.loginLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 9px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  border: 1.5px solid var(--gray-mid);
+  background-color: var(--surface);
+  transition: var(--transition);
+}
+
+.loginLink:hover {
+  border-color: var(--purple-dark);
+  color: var(--purple-dark);
+  background-color: var(--purple-soft);
+}
+
+.navCta {
+  min-height: 44px;
+  padding: 0.62rem 1.2rem;
+  font-size: 0.92rem;
+}
+
 .hamburger {
   display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  background: none;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--gray-mid);
+  background: var(--surface);
   cursor: pointer;
-  padding: 8px;
-  z-index: 110;
-  transition: border-color 0.2s ease;
-}
-
-.hamburger:hover {
-  border-color: rgba(255, 255, 255, 0.3);
+  gap: 5px;
 }
 
 .hamburgerLine {
-  display: block;
   width: 20px;
   height: 2px;
   background-color: var(--text);
   border-radius: 2px;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
-  transform-origin: center;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-/* Hamburger → X animation */
 .hamburgerActive .hamburgerLine:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
 
 .hamburgerActive .hamburgerLine:nth-child(2) {
   opacity: 0;
-  transform: scaleX(0);
 }
 
 .hamburgerActive .hamburgerLine:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ============================
-   Desktop nav links
-   ============================ */
-.navLinks {
-  display: none;
-  align-items: center;
-  gap: 2.5rem;
-}
-
-.navLinks a {
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  position: relative;
-}
-
-.navLinks a:not(.navBtn)::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: -4px;
-  left: 0;
-  background-color: var(--accent);
-  transition: var(--transition);
-}
-
-.navLinks a:not(.navBtn):hover::after {
-  width: 100%;
-}
-
-.navBtnWrapper {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.navBtnWrapper a::after {
-  display: none !important;
-}
-
-.navBtn {
-  border: 1px solid var(--text);
-  padding: 0.5rem 1.25rem;
-  transition: var(--transition);
-}
-
-.navBtn:hover {
-  background: var(--purple-dark);
-  border-color: var(--purple-dark);
-  color: var(--text);
-  box-shadow: 0 0 20px var(--purple-glow);
-}
-
-/* ============================
-   Overlay backdrop
-   ============================ */
 .overlay {
   display: none;
 }
 
-/* ============================
-   Desktop — show nav links, hide hamburger
-   ============================ */
-@media (min-width: 769px) {
-  .navLinks {
-    display: flex;
-  }
-  .navbar.hidden {
-    transform: translateY(0); /* Nie chowaj navbara na desktopach */
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-  .navLinks {
-    gap: 1.25rem;
-  }
-  .navBtnWrapper {
-    gap: 0.5rem;
-  }
-}
-
-/* ============================
-   Mobile — hamburger + dropdown
-   ============================ */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 0.5rem 0;
-  }
-
-  .navbar.top .logo {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* When menu is open, always show logo */
-  .navbar.menuOpen .logo {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .logoImage {
-    height: 44px;
-  }
-
-  /* Show hamburger on mobile */
-  .hamburger {
-    display: flex;
-  }
-
-  /* Mobile nav links — dropdown panel */
-  .navLinks {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    padding: 80px 24px 32px;
-    background: rgba(8, 8, 12, 0.98);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-    z-index: 105;
-
-    /* Hidden by default */
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-20px);
-    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                visibility 0.3s;
-  }
-
-  .navLinksOpen {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  .navLinks a {
-    display: block;
-    font-size: 1.05rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 14px 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    color: var(--text);
-    transition: color 0.2s ease, padding-left 0.2s ease;
-  }
-
-  .navLinks a:hover,
-  .navLinks a:active {
-    color: var(--accent, #a78bfa);
-    padding-left: 12px;
-  }
-
-  /* Remove underline animation on mobile */
-  .navLinks a:not(.navBtn)::after {
-    display: none;
-  }
-
-  .navBtnWrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-top: 16px;
-    padding-top: 8px;
-  }
-
-  /* Overlay backdrop */
-  .overlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 99;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s;
-  }
-
-  .overlayVisible {
-    opacity: 1;
-    visibility: visible;
-  }
-}
-
-/* ============================
-   Mobile contact bubble (unchanged)
-   ============================ */
 .mobileContactBubble {
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .navLinks {
+    position: fixed;
+    top: 112px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 1.25rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--gray-mid);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+  }
+
+  .navLinksOpen {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navLink {
+    padding: 0.85rem 0.75rem;
+    font-size: 1.05rem;
+    border-radius: 8px;
+  }
+
+  .navLink:hover {
+    background-color: var(--purple-soft);
+  }
+
+  .navBtnWrapper {
+    flex-direction: column;
+    align-items: stretch;
+    margin-left: 0;
+    margin-top: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--gray-mid);
+  }
+
+  .loginLink,
+  .navCta {
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 22, 31, 0.35);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .overlayVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   .mobileContactBubble {
     display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
     position: fixed;
-    bottom: 20px;
-    right: 20px;
-    gap: 10px;
-    z-index: 1000;
+    right: 1rem;
+    bottom: 1.25rem;
+    z-index: 998;
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(12px);
     pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
   }
-  
+
   .mobileContactBubble.visible {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
   }
-  
+
   .bubbleBtn {
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background-color: var(--purple-dark);
-    color: var(--text);
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px var(--purple-glow);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(22, 22, 31, 0.22);
   }
-  
-  .bubbleBtn:active {
-    transform: scale(0.95);
+
+  .bubbleWhatsapp {
+    background-color: #16A34A;
+  }
+
+  .bubblePhone {
+    background-color: var(--purple-dark);
   }
 }

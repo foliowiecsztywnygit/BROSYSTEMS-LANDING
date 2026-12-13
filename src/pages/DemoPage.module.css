@@ -29,7 +29,7 @@
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #d8b4fe;
+  color: var(--purple-dark);
 }
 
 .heroTitle {
@@ -107,7 +107,8 @@
   border: 1px solid var(--gray-mid);
   border-radius: 1.5rem;
   padding: 2rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
   transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
@@ -149,7 +150,7 @@
   border: 1px solid var(--gray-mid);
   border-radius: 1.5rem;
   padding: 3rem 2rem;
-  background: linear-gradient(180deg, rgba(160, 32, 240, 0.04), rgba(255, 255, 255, 0.01));
+  background: var(--purple-soft);
 }
 
 .proofSection h2 {

@@ -1,111 +1,84 @@
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { PhoneOff, Percent, CalendarX2, ShieldCheck, Headphones, Building2 } from 'lucide-react';
 import SectionSubtitle from './ui/SectionSubtitle';
 import styles from './WhyMe.module.css';
-import GooeyButton from './ui/GooeyButton';
 
-const reasons = [
-  { 
-    id: 1,
-    title: 'Więcej rezerwacji z własnej strony', 
-    desc: 'Strona i system rezerwacji mają kierować gości prosto do Ciebie, zamiast gubić ich po drodze.',
-    number: '01',
-    colorClass: styles.colorBlue
+const painPoints = [
+  {
+    icon: PhoneOff,
+    title: 'Telefony o 22:00 i w niedzielę',
+    desc: 'Goście dzwonią po godzinach i pytają o to samo: „Czy macie wolne na weekend i ile za dobę?”. Z naszym formularzem sami sprawdzają termin i wpłacają zadatek.',
   },
-  { 
-    id: 2,
-    title: 'Lepsza ścieżka rezerwacji', 
-    desc: 'Projektuję układ tak, aby na telefonie gość szybciej znalazł ofertę, termin, dane kontaktowe i powód, by zarezerwować bezpośrednio.',
-    number: '02',
-    colorClass: styles.colorOrange
+  {
+    icon: Percent,
+    title: 'Kilka tysięcy złotych prowizji miesięcznie',
+    desc: 'Przy 15–18% prowizji na portalach co szósty gość przyjeżdża w praktyce za darmo. Własna strona z prostą rezerwacją zatrzymuje marżę w Twoim obiekcie.',
   },
-  { 
-    id: 3,
-    title: 'Lepsza widoczność na Zakopane, Szczyrk i regiony turystyczne', 
-    desc: 'Fundament strony układam tak, żeby obiekt był łatwiej znajdowany przez osoby szukające noclegu w Twojej okolicy.',
-    number: '03',
-    colorClass: styles.colorGreen
+  {
+    icon: CalendarX2,
+    title: 'Stres przy przepisywaniu między portalami',
+    desc: 'Zeszyt, telefon, Booking, Airbnb i Nocowanie.pl w osobnych miejscach to ryzyko pomyłki. Jeden terminarz automatycznie blokuje sprzedane daty.',
   },
-  { 
-    id: 4,
-    title: 'Jedna odpowiedzialna osoba', 
-    desc: 'Pracujesz bezpośrednio ze mną od koncepcji po wdrożenie, więc decyzje są szybsze, komunikacja prostsza, a projekt nie rozmywa się między działami.',
-    number: '04',
-    colorClass: styles.colorPurple
-  }
+];
+
+const trustPillars = [
+  {
+    icon: Building2,
+    title: 'Polska firma technologiczna',
+    desc: 'BroSystems rozwija własny system rezerwacji i obsługuje obiekty w całej Polsce (m.in. Podhale, Pieniny, Karkonosze, Bieszczady).',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Bezpieczna przesiadka bez przestojów',
+    desc: 'Przed uruchomieniem wspólnie sprawdzamy cenniki, importujemy istniejące rezerwacje i testujemy synchronizację z portalami.',
+  },
+  {
+    icon: Headphones,
+    title: 'Prosta obsługa i wsparcie bez żargonu',
+    desc: 'Nie musisz znać się na informatyce. Konfigurujemy system za Ciebie, uczymy obsługi na telefonie i jesteśmy dostępni w dni robocze (pon–pt).',
+  },
 ];
 
 const WhyMe = () => {
-  const revealRef = useScrollReveal();
-
   return (
-    <section className={`section ${styles.whyme}`} ref={revealRef}>
-      <div className={`container ${styles.container}`}>
-        <div className={`${styles.headerWrapper} reveal fade-in`}>
-          <div className={styles.headerLeft}>
-            <SectionSubtitle>Dlaczego to działa</SectionSubtitle>
-          </div>
-          <div className={styles.headerRight}>
-            <h2 className={`heading-lg ${styles.title}`}>Fundament strony ustawiony pod wynik biznesowy obiektu</h2>
-            <p className={styles.lead}>
-              Każda decyzja projektowa ma prowadzić do jednego celu: większej liczby zapytań i rezerwacji bezpośrednich z własnej strony.
-            </p>
-          </div>
-        </div>
-        
-        <div className={styles.contentWrapper}>
-          
-          <GooeyButton variant="outline" href="/#kontakt">Pokaż mi swój obiekt</GooeyButton>
-          
-          {/* Kolumna prawa - asymetryczny grid kafelków */}
-          <div className={styles.rightColumn}>
-            <div className={styles.row}>
-              <div className={`${styles.cardWrapper} reveal fade-in delay-200`}>
-                <div className={`${styles.card} ${reasons[0].colorClass} ${styles.tiltLeft}`}>
-                  <span className={styles.cardNumber}>{reasons[0].number}</span>
-                  <div className={styles.cardContent}>
-                    <h3 className={styles.cardTitle}>{reasons[0].title}</h3>
-                    <p dangerouslySetInnerHTML={{ __html: reasons[0].desc }}></p>
-                  </div>
-                </div>
-              </div>
-              <div className={`${styles.cardWrapper} ${styles.pushDown} reveal fade-in delay-300`}>
-                <div className={`${styles.card} ${reasons[1].colorClass} ${styles.tiltRight}`}>
-                  <span className={styles.cardNumber}>{reasons[1].number}</span>
-                  <div className={styles.cardContent}>
-                    <h3 className={styles.cardTitle}>{reasons[1].title}</h3>
-                    <p dangerouslySetInnerHTML={{ __html: reasons[1].desc }}></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className={styles.row}>
-              <div className={`${styles.cardWrapper} ${styles.pullUp} reveal fade-in delay-400`}>
-                <div className={`${styles.card} ${reasons[2].colorClass} ${styles.tiltLeftMore}`}>
-                  <span className={styles.cardNumber}>{reasons[2].number}</span>
-                  <div className={styles.cardContent}>
-                    <h3 className={styles.cardTitle}>{reasons[2].title}</h3>
-                    <p dangerouslySetInnerHTML={{ __html: reasons[2].desc }}></p>
-                  </div>
-                </div>
-              </div>
-              <div className={`${styles.cardWrapper} reveal fade-in delay-500`}>
-                <div className={`${styles.card} ${reasons[3].colorClass} ${styles.tiltRightMore}`}>
-                  <span className={styles.cardNumber}>{reasons[3].number}</span>
-                  <div className={styles.cardContent}>
-                    <h3 className={styles.cardTitle}>{reasons[3].title}</h3>
-                    <p dangerouslySetInnerHTML={{ __html: reasons[3].desc }}></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section className={`section ${styles.section}`}>
+      <div className="container">
+        <div className={styles.header}>
+          <SectionSubtitle>Dlaczego właściciele wybierają BroSystems</SectionSubtitle>
+          <h2 className={`heading-lg ${styles.title}`}>
+            Rozwiązujemy trzy problemy, które zabierają najwięcej czasu i marży
+          </h2>
         </div>
 
-        <div className={`${styles.bottom} reveal fade-in delay-400`}>
-          <a href="/#proces" className={styles.microCta}>
-            Poznaj proces wdrożenia <span className={styles.arrow}>↑</span>
-          </a>
+        <div className={styles.painGrid}>
+          {painPoints.map((item) => {
+            const Icon = item.icon;
+            return (
+              <article key={item.title} className={styles.painCard}>
+                <span className={styles.painIcon} aria-hidden="true">
+                  <Icon size={22} />
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className={styles.trustStrip}>
+          {trustPillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div key={pillar.title} className={styles.trustItem}>
+                <span className={styles.trustIcon} aria-hidden="true">
+                  <Icon size={20} />
+                </span>
+                <div>
+                  <h4>{pillar.title}</h4>
+                  <p>{pillar.desc}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

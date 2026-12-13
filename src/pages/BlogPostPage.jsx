@@ -27,7 +27,7 @@ const BlogPostPage = () => {
       <Helmet>
         <title>{post.metaTitle}</title>
         <meta name="description" content={post.metaDescription} />
-        <link rel="canonical" href={`https://www.brosystems.pl${post.path}`} />
+        <link rel="canonical" href={`https://brosystems.pl${post.path}`} />
       </Helmet>
       <TopBar />
       <Navbar />

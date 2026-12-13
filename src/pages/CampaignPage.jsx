@@ -212,16 +212,16 @@ const CampaignPage = () => {
             <h2>Wdrożenia, które już działają</h2>
             <div className={styles.proofLogos}>
               <div className={styles.proofLogo}>
-                <img src="/willarysy.png" alt="Willa Rysy" loading="lazy" />
+                <img src="/mlynowka-screen.webp" alt="Młynówka — Domek przy Młynie" loading="lazy" />
               </div>
               <div className={styles.proofLogo}>
-                <img src="/domkinazrabku.png" alt="Domki na Zrąbku" loading="lazy" />
+                <img src="/domkinazrabku.webp" alt="Domki na Zrąbku" loading="lazy" />
               </div>
               <div className={styles.proofLogo}>
-                <img src="/tatrzanski-wierch.png" alt="Tatrzański Wierch" loading="lazy" />
+                <img src="/tatrzanski-wierch.webp" alt="Tatrzański Wierch" loading="lazy" />
               </div>
               <div className={styles.proofLogo}>
-                <img src="/willaszymkowka.png" alt="Willa Szymkówka" loading="lazy" />
+                <img src="/willaszymkowka.webp" alt="Willa Szymkówka" loading="lazy" />
               </div>
             </div>
             <p className={styles.proofQuote}>
