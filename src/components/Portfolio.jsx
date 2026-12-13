@@ -63,76 +63,70 @@ const Portfolio = () => {
           </p>
         </div>
 
-        {/* ── FLAGSHIP CASE STUDY: MŁYNÓWKA (pieniny-sardynia.pl) ── */}
+        {/* ── CASE STUDY #1 (TOP): WILLA SZYMKÓWKA ── */}
         <article className={styles.flagshipCard}>
           <div className={styles.flagshipMedia}>
-            <span className={styles.caseBadge}>Wyróżnione Case Study · Pieniny &amp; Sardynia</span>
+            <span className={styles.secondaryBadge}>
+              <TrendingUp size={14} /> Case Study · Zakopane, Dolina Strążyska
+            </span>
             <img
-              src="/mlynowka-screen.webp"
-              alt="Strona internetowa Młynówka — Domek przy Młynie (pieniny-sardynia.pl)"
+              src="/willaszymkowka.webp"
+              alt="Strona internetowa Willa Szymkówka w Zakopanem"
               className={styles.flagshipImg}
               loading="lazy"
-              width="1400"
-              height="875"
+              width="1200"
+              height="960"
             />
           </div>
 
           <div className={styles.flagshipContent}>
             <h3 className={styles.flagshipTitle}>
-              Młynówka — Domek przy Młynie: pierwsza opłacona rezerwacja za 2 400 zł w niecały miesiąc od startu
+              Willa Szymkówka — 5,6 tys. wyświetleń w Google w 2,5 miesiąca bez płatnych reklam
             </h3>
 
             <p className={styles.flagshipText}>
-              Właściciel obiektu w Krościenku nad Dunajcem potrzebował wiarygodnej strony oraz prostego systemu
-              rezerwacji bezpośrednich, który połączy sprzedaż domku w Pieninach i apartamentu na Sardynii
-              (<em>Il Dolce Tramonto</em>) w jednym panelu — bez prowizji oddawanej portalom i z pełną
-              synchronizacją z Booking.com.
+              Uporządkowaliśmy prezentację pokoi, galerię zdjęć i ścieżkę rezerwacji na telefonie oraz
+              zbudowaliśmy fundament pod wyszukiwarkę Google. Już po 2,5 miesiąca od uruchomienia nowa
+              strona zaczęła regularnie przyciągać gości szukających noclegu blisko Doliny Strążyskiej — bez
+              wydawania budżetu na reklamy płatne.
             </p>
 
             <ul className={styles.flagshipBullets}>
               <li>
                 <Check size={16} />
-                Dwuobiektowa strona w 4 językach (PL / EN / IT / DE) z natychmiastowym wyborem terminu
+                Czytelna prezentacja pokoi, standardu i odległości od szlaków Tatrzańskiego Parku Narodowego
               </li>
               <li>
                 <Check size={16} />
-                System rezerwacji BroSystems z płatnością online (karta / BLIK) i 0% prowizji portali*
+                Błyskawiczne działanie na telefonach i prostsza ścieżka przejścia do rezerwacji bezpośredniej
               </li>
               <li>
                 <Check size={16} />
-                Dwukierunkowa synchronizacja dostępności i cen z Booking.com w jednym terminarzu
+                Organiczna widoczność w wyszukiwarce Google bez kosztów kampanii reklamowych
               </li>
             </ul>
 
             <div className={styles.metricsGrid}>
               <div className={styles.metricBox}>
-                <strong>&lt; 30 dni</strong>
-                <span>od startu strony do 1. rezerwacji WWW</span>
+                <strong>5,6 tys.</strong>
+                <span>wyświetleń w Google w 2,5 mies.</span>
               </div>
               <div className={styles.metricBox}>
-                <strong>2 400 zł</strong>
-                <span>opłacone online z góry przez gościa</span>
+                <strong>182</strong>
+                <span>kliknięcia w stronę (0 zł na reklamy)</span>
               </div>
               <div className={styles.metricBox}>
-                <strong>~400 zł</strong>
-                <span>zaoszczędzonej prowizji już na 1. pobycie</span>
+                <strong>2.6</strong>
+                <span>średnia pozycja na wybrane frazy</span>
               </div>
             </div>
-
-            <blockquote className={styles.quoteBox}>
-              <Quote size={18} className={styles.quoteIcon} aria-hidden="true" />
-              <div>
-                <p>„Dobry wieczór Panie Krzysztofie. Wpadła pierwsza rezerwacja przez stronę.”</p>
-                <footer>— <strong>Kamil Stasiowski</strong>, właściciel Młynówki (pieniny-sardynia.pl)</footer>
-              </div>
-            </blockquote>
 
             <div className={styles.flagshipActions}>
               <GooeyButton href="/#kontakt" variant="primary">
                 Chcę podobne wdrożenie
               </GooeyButton>
               <a
-                href="https://pieniny-sardynia.pl"
+                href="https://willaszymkowka.pl"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.externalLink}
@@ -144,48 +138,56 @@ const Portfolio = () => {
           </div>
         </article>
 
-        {/* ── SECOND FEATURED CASE STUDY: WILLA SZYMKÓWKA ── */}
+        {/* ── CASE STUDY #2 (POD SZYMKÓWKĄ): MŁYNÓWKA (pieniny-sardynia.pl) ── */}
         <article className={styles.secondaryCase}>
           <div className={styles.secondaryContent}>
-            <span className={styles.secondaryBadge}>
-              <TrendingUp size={14} /> Wyniki z wyszukiwarki Google · Zakopane
-            </span>
-            <h3>Willa Szymkówka — widoczność w Google bez złotówki na reklamy</h3>
+            <span className={styles.caseBadge}>Case Study · Pieniny &amp; Sardynia</span>
+            <h3>
+              Młynówka — Domek przy Młynie: pierwsza opłacona online rezerwacja w niecały miesiąc od startu
+            </h3>
             <p>
-              Uporządkowaliśmy prezentację pokoi, galerię i ścieżkę kontaktu na telefonie oraz wdrożyliśmy
-              fundament pod wyszukiwarkę Google. Już po 2,5 miesiąca strona zaczęła regularnie przyciągać
-              gości szukających noclegu blisko Doliny Strążyskiej.
+              Właściciel obiektu w Krościenku nad Dunajcem potrzebował wiarygodnej strony oraz prostego systemu
+              rezerwacji bezpośrednich, który połączy sprzedaż domku w Pieninach i apartamentu na Sardynii
+              (<em>Il Dolce Tramonto</em>) w jednym panelu — z 4 wersjami językowymi (PL / EN / IT / DE),
+              płatnościami online (karta / BLIK) i pełną synchronizacją z Booking.com.
             </p>
             <div className={styles.secondaryMetrics}>
               <div>
-                <strong>5,6 tys.</strong>
-                <span>wyświetleń w Google w 2,5 mies.</span>
+                <strong>&lt; 30 dni</strong>
+                <span>od startu do 1. rezerwacji WWW</span>
               </div>
               <div>
-                <strong>182</strong>
-                <span>kliknięcia w stronę (0 zł na reklamy)</span>
+                <strong>100% online</strong>
+                <span>opłacone z góry bez dzwonienia</span>
               </div>
               <div>
-                <strong>2.6</strong>
-                <span>średnia pozycja na wybrane frazy</span>
+                <strong>0% OTA</strong>
+                <span>prowizji oddanej portalom</span>
               </div>
             </div>
+            <blockquote className={styles.quoteBox}>
+              <Quote size={18} className={styles.quoteIcon} aria-hidden="true" />
+              <div>
+                <p>„Wpadła pierwsza rezerwacja przez stronę — opłacona z góry, bez prowizji portalu.”</p>
+                <footer>— <strong>Właściciel obiektu Młynówka</strong> (pieniny-sardynia.pl)</footer>
+              </div>
+            </blockquote>
             <a
-              href="https://willaszymkowka.pl"
+              href="https://pieniny-sardynia.pl"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.externalLink}
             >
-              Odwiedź willaszymkowka.pl <ExternalLink size={15} />
+              Odwiedź pieniny-sardynia.pl <ExternalLink size={15} />
             </a>
           </div>
           <div className={styles.secondaryMedia}>
             <img
-              src="/willaszymkowka.webp"
-              alt="Strona internetowa Willa Szymkówka w Zakopanem"
+              src="/mlynowka-screen.webp"
+              alt="Strona internetowa Młynówka — Domek przy Młynie (pieniny-sardynia.pl)"
               loading="lazy"
-              width="1200"
-              height="960"
+              width="1400"
+              height="875"
             />
           </div>
         </article>
