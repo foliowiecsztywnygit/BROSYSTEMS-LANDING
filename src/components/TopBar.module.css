@@ -27,8 +27,16 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #C7C6D6;
+  color: #D4D4D8;
   font-weight: 500;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #22C55E;
+  flex-shrink: 0;
 }
 
 .info {

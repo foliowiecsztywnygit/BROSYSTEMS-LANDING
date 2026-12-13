@@ -57,7 +57,7 @@ const plans = [
       'Wersje wielojęzyczne i wieloobiektowe (np. jak Młynówka — pieniny-sardynia.pl)',
       'Wbudowany system rezerwacji BroSystems, płatności online oraz synchronizacja portali',
       'Hosting, certyfikat SSL, podpięcie domeny i szkolenie z obsługi dla zespołu',
-      'Bieżące wsparcie techniczne zespołu BroSystems w dni robocze (pon–pt)',
+      'Bieżące wsparcie techniczne 7 dni w tygodniu (8:00–21:00) — bez infolinii',
     ],
   },
 ];
@@ -66,22 +66,22 @@ const onboardingSteps = [
   {
     num: '01',
     title: 'Krótka rozmowa i wycena',
-    desc: 'Rozmawiamy o liczbie pokoi/domków, portalach, z których korzystasz i dobieramy najkorzystniejszy wariant (iCal od 130 zł/msc lub wycena indywidualna).',
+    desc: 'Rozmawiamy o liczbie pokoi/domków, portalach, z których korzystasz i dobieram najkorzystniejszy wariant (iCal od 130 zł/msc lub wycena indywidualna).',
   },
   {
     num: '02',
-    title: 'Konfigurujemy wszystko za Ciebie',
-    desc: 'Wprowadzamy pokoje, cenniki, zdjęcia i przenosimy Twoje obecne rezerwacje, żeby żaden termin nie zginął przy przesiadce.',
+    title: 'Konfiguruję wszystko za Ciebie',
+    desc: 'Wprowadzam pokoje, cenniki, zdjęcia i przenoszę Twoje obecne rezerwacje, żeby żaden termin nie zginął przy przesiadce.',
   },
   {
     num: '03',
     title: 'Szkolenie i spokojny start',
-    desc: 'Pokazujemy krok po kroku obsługę terminarza na komputerze i telefonie. Sprawdzamy razem ceny i połączenia z portalami przed uruchomieniem.',
+    desc: 'Pokazuję krok po kroku obsługę terminarza na komputerze i telefonie. Sprawdzamy razem ceny i połączenia z portalami przed uruchomieniem.',
   },
   {
     num: '04',
-    title: 'Opieka i rozwój sprzedaży',
-    desc: 'System przyjmuje rezerwacje 24/7, a w razie pytań lub zmian w ofercie masz bezpośredni kontakt z zespołem BroSystems (pon–pt).',
+    title: 'Opieka 7 dni w tygodniu',
+    desc: 'System przyjmuje rezerwacje 24/7, a w razie pytań lub zmian w ofercie masz bezpośredni kontakt ze mną 7 dni w tygodniu (8:00–21:00).',
   },
 ];
 
