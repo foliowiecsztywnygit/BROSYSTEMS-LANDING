@@ -4,10 +4,10 @@
   left: 0;
   right: 0;
   z-index: 1001;
-  background-color: #16161F;
-  color: #E4E4EE;
+  background-color: #09090B;
+  color: #D4D4D8;
   font-size: 0.84rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid #27272A;
 }
 
 .container {

@@ -1,4 +1,4 @@
-import { Check, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 import SectionSubtitle from './ui/SectionSubtitle';
 import GooeyButton from './ui/GooeyButton';
 import styles from './Pricing.module.css';
@@ -25,7 +25,7 @@ const plans = [
   },
   {
     id: 'full-api',
-    badge: 'Dla obiektów powyżej 5 pokoi i pełnej automatyzacji',
+    badge: 'Powyżej 5 pokoi · Pełne API',
     name: 'Pełny System + Channel Manager API',
     price: 'Wycena indywidualna',
     priceNote: 'Dopasowana do liczby pokoi i wybranych kanałów sprzedaży',
@@ -109,7 +109,6 @@ const Pricing = () => {
             >
               <div className={styles.cardTop}>
                 <span className={`${styles.badge} ${plan.featured ? styles.badgeFeatured : ''}`}>
-                  {plan.featured && <Sparkles size={13} aria-hidden="true" />}
                   {plan.badge}
                 </span>
               </div>
