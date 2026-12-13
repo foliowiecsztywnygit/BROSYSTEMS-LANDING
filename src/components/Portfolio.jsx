@@ -143,7 +143,7 @@ const Portfolio = () => {
           <div className={styles.secondaryContent}>
             <span className={styles.caseBadge}>Case Study · Pieniny &amp; Sardynia</span>
             <h3>
-              Młynówka — Domek przy Młynie: pierwsza opłacona rezerwacja za 2 400 zł w niecały miesiąc
+              Młynówka — Domek przy Młynie: pierwsza opłacona online rezerwacja w niecały miesiąc od startu
             </h3>
             <p>
               Właściciel obiektu w Krościenku nad Dunajcem potrzebował wiarygodnej strony oraz prostego systemu
@@ -157,12 +157,12 @@ const Portfolio = () => {
                 <span>od startu do 1. rezerwacji WWW</span>
               </div>
               <div>
-                <strong>2 400 zł</strong>
-                <span>opłacone online z góry przez gościa</span>
+                <strong>100% online</strong>
+                <span>opłacone z góry bez dzwonienia</span>
               </div>
               <div>
-                <strong>~400 zł</strong>
-                <span>oszczędności prowizji na 1. pobycie</span>
+                <strong>0% OTA</strong>
+                <span>prowizji oddanej portalom</span>
               </div>
             </div>
             <blockquote className={styles.quoteBox}>
