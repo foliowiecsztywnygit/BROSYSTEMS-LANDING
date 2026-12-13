@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CalendarDays,
   CreditCard,
@@ -16,6 +16,8 @@ import {
   BedDouble,
   Globe,
   PlaneLanding,
+  Pause,
+  Play,
 } from 'lucide-react';
 import SectionSubtitle from './ui/SectionSubtitle';
 import styles from './SystemProcess.module.css';
@@ -54,11 +56,47 @@ const PRICING_CHANNELS = [
   { id: 'nocowanie', label: 'Nocowanie.pl', markup: 10 },
 ];
 
+// Smooth numeric tween for live price calculation in StickySidebar
+function useAnimatedNumber(target, duration = 260) {
+  const [display, setDisplay] = useState(target);
+  const prevRef = useRef(target);
+
+  useEffect(() => {
+    const startVal = prevRef.current;
+    if (startVal === target) return undefined;
+    const startTime = performance.now();
+    let rafId;
+
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(startVal + (target - startVal) * eased));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        prevRef.current = target;
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      prevRef.current = target;
+    };
+  }, [target, duration]);
+
+  return display;
+}
+
 export default function SystemProcess() {
+  const sectionRef = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [autoDemo, setAutoDemo] = useState(true);
   const [activeTab, setActiveTab] = useState('calendar');
 
   // Tab 1: Terminarz (admin-panel/src/pages/cm/calendar)
   const [movedToDomek2, setMovedToDomek2] = useState(false);
+  const [calendarPulseKey, setCalendarPulseKey] = useState(0);
   const [calendarDevice, setCalendarDevice] = useState('desktop');
 
   // Tab 2: Guest Booking Widget (frontend-widget)
@@ -67,19 +105,103 @@ export default function SystemProcess() {
   const [addBreakfast, setAddBreakfast] = useState(false);
   const [payMethod, setPayMethod] = useState('online');
   const [paymentOption, setPaymentOption] = useState('deposit');
+  const [priceFlashKey, setPriceFlashKey] = useState(0);
 
   // Tab 3: Guest Check-in (/guest/checkin/:id)
-  const [checkinCompleted, setCheckinCompleted] = useState(true);
+  const [checkinCompleted, setCheckinCompleted] = useState(false);
+  const [checkinPulseKey, setCheckinPulseKey] = useState(0);
 
   // Tab 4: Pricing Calendar (PricingCalendarView)
   const [dynamicBoostOn, setDynamicBoostOn] = useState(true);
   const [selectedChannel, setSelectedChannel] = useState('direct');
+  const [pricingWaveKey, setPricingWaveKey] = useState(0);
+
+  // Trigger auto-demo once section scrolls into view
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // Live auto-choreography inside whichever tab is open (stops as soon as user interacts manually)
+  useEffect(() => {
+    if (!inView || !autoDemo) return undefined;
+
+    if (activeTab === 'calendar') {
+      const t = setInterval(() => {
+        setMovedToDomek2((v) => !v);
+        setCalendarPulseKey((k) => k + 1);
+      }, 3400);
+      return () => clearInterval(t);
+    }
+
+    if (activeTab === 'booking') {
+      let tick = 0;
+      const t = setInterval(() => {
+        tick = (tick + 1) % 4;
+        if (tick === 1) {
+          setWidgetStep(1);
+          setAddBreakfast((b) => !b);
+          setPriceFlashKey((k) => k + 1);
+        } else if (tick === 2) {
+          setWidgetStep(2);
+        } else if (tick === 3) {
+          setWidgetStep(3);
+        } else {
+          setWidgetStep(1);
+        }
+      }, 3000);
+      return () => clearInterval(t);
+    }
+
+    if (activeTab === 'checkin') {
+      const t = setInterval(() => {
+        setCheckinCompleted((v) => !v);
+        setCheckinPulseKey((k) => k + 1);
+      }, 3400);
+      return () => clearInterval(t);
+    }
+
+    if (activeTab === 'pricing') {
+      let tick = 0;
+      const t = setInterval(() => {
+        tick = (tick + 1) % 3;
+        if (tick === 1) {
+          setSelectedChannel('booking');
+        } else if (tick === 2) {
+          setDynamicBoostOn((v) => !v);
+        } else {
+          setSelectedChannel('direct');
+          setDynamicBoostOn(true);
+        }
+        setPricingWaveKey((k) => k + 1);
+      }, 3200);
+      return () => clearInterval(t);
+    }
+
+    return undefined;
+  }, [inView, autoDemo, activeTab]);
 
   const baseStayPrice = 1500;
   const totalWidgetPrice = baseStayPrice + (addBalia ? 150 : 0) + (addBreakfast ? 180 : 0);
   const depositPrice = Math.round(totalWidgetPrice * 0.3);
   const amountDueNow =
     payMethod === 'on_site' ? 0 : paymentOption === 'deposit' ? depositPrice : totalWidgetPrice;
+
+  const animatedTotal = useAnimatedNumber(totalWidgetPrice, 280);
+  const animatedDueNow = useAnimatedNumber(amountDueNow, 280);
 
   const currentChannel = PRICING_CHANNELS.find((c) => c.id === selectedChannel) || PRICING_CHANNELS[0];
 
@@ -98,18 +220,66 @@ export default function SystemProcess() {
     return 'Zarezerwuj z płatnością na miejscu';
   };
 
+  // Manual interaction helpers (user immediately takes control)
+  const handleManualMove = () => {
+    setAutoDemo(false);
+    setMovedToDomek2((v) => !v);
+    setCalendarPulseKey((k) => k + 1);
+  };
+
+  const handleManualAddon = (setter) => (e) => {
+    setAutoDemo(false);
+    setter(e.target.checked);
+    setPriceFlashKey((k) => k + 1);
+  };
+
+  const handleManualStep = (n) => {
+    setAutoDemo(false);
+    setWidgetStep(n);
+  };
+
+  const handleManualCheckin = (nextVal) => {
+    setAutoDemo(false);
+    setCheckinCompleted(nextVal);
+    setCheckinPulseKey((k) => k + 1);
+  };
+
+  const handleManualChannel = (chId) => {
+    setAutoDemo(false);
+    setSelectedChannel(chId);
+    setPricingWaveKey((k) => k + 1);
+  };
+
+  const handleManualDynamic = () => {
+    setAutoDemo(false);
+    setDynamicBoostOn((v) => !v);
+    setPricingWaveKey((k) => k + 1);
+  };
+
   return (
-    <section className={`section ${styles.section}`} id="dzialanie">
-      <div className="container">
-        <div className={styles.header}>
-          <SectionSubtitle>System BroSystems w praktyce</SectionSubtitle>
-          <h2 className={`heading-lg ${styles.heading}`}>
-            Zobacz prawdziwe ekrany panelu i formularza rezerwacji
-          </h2>
-          <p className={styles.lead}>
-            Poniżej prezentujemy rzeczywisty układ naszego panelu właściciela (Obsidian) oraz
-            formularza rezerwacji na stronie obiektu. Przeklikaj 4 moduły i sprawdź, jak to działa.
-          </p>
+    <section ref={sectionRef} className={`section ${styles.section}`} id="dzialanie">
+      <div className={`container ${styles.processContainer}`}>
+        <div className={styles.headerRow}>
+          <div className={styles.header}>
+            <SectionSubtitle>System BroSystems w praktyce</SectionSubtitle>
+            <h2 className={`heading-lg ${styles.heading}`}>
+              Zobacz prawdziwe ekrany panelu i formularza rezerwacji
+            </h2>
+            <p className={styles.lead}>
+              Poniżej prezentujemy rzeczywisty układ naszego panelu właściciela (Obsidian) oraz
+              formularza rezerwacji na stronie obiektu. Podgląd odtwarza się sam — możesz też przejąć
+              kontrolę i przeklikać dowolny ekran.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={styles.autoToggleBtn}
+            onClick={() => setAutoDemo((v) => !v)}
+            aria-label={autoDemo ? 'Wstrzymaj automatyczną animację' : 'Włącz automatyczną animację'}
+          >
+            {autoDemo ? <Pause size={14} /> : <Play size={14} />}
+            <span>{autoDemo ? 'Auto-podgląd: Wł.' : 'Auto-podgląd: Pauza'}</span>
+          </button>
         </div>
 
         {/* 4 Minimalist Tabs */}
@@ -152,7 +322,7 @@ export default function SystemProcess() {
                   <strong>czerwony</strong> z Airbnb, <strong>fioletowy</strong> z Nocowanie.pl.
                 </p>
                 <ul className={styles.featureList}>
-                  <li><Check size={15} /> Przenoszenie rezerwacji między pokojami w jednym grafiku</li>
+                  <li><Check size={15} /> Płynne przenoszenie rezerwacji między pokojami w jednym grafiku</li>
                   <li><Check size={15} /> Aplikacja PWA na telefonie z dolnym paskiem nawigacji</li>
                   <li><Check size={15} /> Osobne uprawnienia dla recepcji i ekipy sprzątającej</li>
                 </ul>
@@ -160,10 +330,10 @@ export default function SystemProcess() {
                   <button
                     type="button"
                     className={styles.tryBtn}
-                    onClick={() => setMovedToDomek2((v) => !v)}
+                    onClick={handleManualMove}
                   >
                     <ArrowLeftRight size={15} />
-                    {movedToDomek2 ? 'Cofnij do Domku #1' : 'Przenieś do Domku #2'}
+                    {movedToDomek2 ? 'Przenieś do Domku #1' : 'Przenieś do Domku #2'}
                   </button>
                   <div className={styles.deviceToggle}>
                     <button
@@ -233,69 +403,77 @@ export default function SystemProcess() {
                           <span>Wt 18</span>
                         </div>
 
-                        <div className={styles.obsGanttRow}>
-                          <span className={styles.obsRoomCell}>Domek #1</span>
-                          <div className={styles.obsTrack}>
-                            <div className={styles.obsCellLines}>
-                              <span /><span /><span /><span /><span /><span />
-                            </div>
-                            {!movedToDomek2 && (
-                              <div
-                                className={`${styles.obsBar} ${styles.cDirect}`}
-                                style={{ left: '16.5%', width: '50%' }}
-                              >
-                                A. Nowak · 1 800 zł
-                              </div>
-                            )}
+                        {/* Gantt Rows Container with physically gliding movable bar */}
+                        <div className={styles.obsGanttRowsWrap}>
+                          {/* Movable Direct Booking bar physically translates between Domek #1 & Domek #2 */}
+                          <div className={styles.obsMovableLayer} aria-hidden="true">
                             <div
-                              className={`${styles.obsBar} ${styles.cNocowanie}`}
-                              style={{ left: '68%', width: '31%' }}
+                              className={`${styles.obsBar} ${styles.cDirect} ${styles.obsMovableBar} ${
+                                movedToDomek2 ? styles.obsBarInRow2 : styles.obsBarInRow1
+                              }`}
                             >
-                              P. Zieliński
+                              A. Nowak · 1 800 zł
                             </div>
                           </div>
-                        </div>
 
-                        <div className={styles.obsGanttRow}>
-                          <span className={styles.obsRoomCell}>Domek #2</span>
-                          <div className={styles.obsTrack}>
-                            <div className={styles.obsCellLines}>
-                              <span /><span /><span /><span /><span /><span />
-                            </div>
-                            {movedToDomek2 && (
-                              <div
-                                className={`${styles.obsBar} ${styles.cDirect}`}
-                                style={{ left: '16.5%', width: '50%' }}
-                              >
-                                A. Nowak · 1 800 zł
+                          <div
+                            key={`r1-${!movedToDomek2 ? calendarPulseKey : 0}`}
+                            className={`${styles.obsGanttRow} ${
+                              !movedToDomek2 && calendarPulseKey > 0 ? styles.obsRowDropFlash : ''
+                            }`}
+                          >
+                            <span className={styles.obsRoomCell}>Domek #1</span>
+                            <div className={styles.obsTrack}>
+                              <div className={styles.obsCellLines}>
+                                <span /><span /><span /><span /><span /><span />
                               </div>
-                            )}
-                            <div
-                              className={`${styles.obsBar} ${styles.cBooking}`}
-                              style={{ left: '68%', width: '31%' }}
-                            >
-                              K. Mazur
+                              <div
+                                className={`${styles.obsBar} ${styles.cNocowanie}`}
+                                style={{ left: '68%', width: '31%' }}
+                              >
+                                P. Zieliński
+                              </div>
                             </div>
                           </div>
-                        </div>
 
-                        <div className={styles.obsGanttRow}>
-                          <span className={styles.obsRoomCell}>Domek #3</span>
-                          <div className={styles.obsTrack}>
-                            <div className={styles.obsCellLines}>
-                              <span /><span /><span /><span /><span /><span />
+                          <div
+                            key={`r2-${movedToDomek2 ? calendarPulseKey : 0}`}
+                            className={`${styles.obsGanttRow} ${
+                              movedToDomek2 && calendarPulseKey > 0 ? styles.obsRowDropFlash : ''
+                            }`}
+                          >
+                            <span className={styles.obsRoomCell}>Domek #2</span>
+                            <div className={styles.obsTrack}>
+                              <div className={styles.obsCellLines}>
+                                <span /><span /><span /><span /><span /><span />
+                              </div>
+                              <div
+                                className={`${styles.obsBar} ${styles.cBooking}`}
+                                style={{ left: '68%', width: '31%' }}
+                              >
+                                K. Mazur
+                              </div>
                             </div>
-                            <div
-                              className={`${styles.obsBar} ${styles.cAirbnb}`}
-                              style={{ left: '1%', width: '48%' }}
-                            >
-                              E. Wiśniewska
-                            </div>
-                            <div
-                              className={`${styles.obsBar} ${styles.cSlowhop}`}
-                              style={{ left: '51%', width: '47%' }}
-                            >
-                              T. Maj
+                          </div>
+
+                          <div className={styles.obsGanttRow}>
+                            <span className={styles.obsRoomCell}>Domek #3</span>
+                            <div className={styles.obsTrack}>
+                              <div className={styles.obsCellLines}>
+                                <span /><span /><span /><span /><span /><span />
+                              </div>
+                              <div
+                                className={`${styles.obsBar} ${styles.cAirbnb}`}
+                                style={{ left: '1%', width: '48%' }}
+                              >
+                                E. Wiśniewska
+                              </div>
+                              <div
+                                className={`${styles.obsBar} ${styles.cSlowhop}`}
+                                style={{ left: '51%', width: '47%' }}
+                              >
+                                T. Maj
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -345,7 +523,10 @@ export default function SystemProcess() {
                       <span className={styles.obsMobileCount}>3 aktywne</span>
                     </div>
                     <div className={styles.obsMobileCards}>
-                      <div className={styles.obsMobileCard}>
+                      <div
+                        key={`mob-${calendarPulseKey}`}
+                        className={`${styles.obsMobileCard} ${calendarPulseKey > 0 ? styles.obsMobileFlash : ''}`}
+                      >
                         <span className={`${styles.obsMobileStripe} ${styles.cDirect}`} />
                         <div>
                           <strong>{movedToDomek2 ? 'Domek #2' : 'Domek #1'} · Anna Nowak</strong>
@@ -406,7 +587,7 @@ export default function SystemProcess() {
                       key={item.n}
                       type="button"
                       className={`${styles.tryBtnSmall} ${widgetStep === item.n ? styles.tryBtnSmallActive : ''}`}
-                      onClick={() => setWidgetStep(item.n)}
+                      onClick={() => handleManualStep(item.n)}
                     >
                       {item.label}
                     </button>
@@ -445,11 +626,11 @@ export default function SystemProcess() {
                       <span className={widgetStep === 1 ? styles.bbStepActive : styles.bbStepDone}>
                         <i>1</i> OFERTA
                       </span>
-                      <span className={styles.bbStepSep}>&gt;</span>
+                      <span className={`${styles.bbStepLine} ${widgetStep >= 2 ? styles.bbStepLineDone : ''}`} />
                       <span className={widgetStep === 2 ? styles.bbStepActive : widgetStep === 3 ? styles.bbStepDone : ''}>
                         <i>2</i> DANE I PŁATNOŚĆ
                       </span>
-                      <span className={styles.bbStepSep}>&gt;</span>
+                      <span className={`${styles.bbStepLine} ${widgetStep >= 3 ? styles.bbStepLineDone : ''}`} />
                       <span className={widgetStep === 3 ? styles.bbStepActive : ''}>
                         <i>3</i> POTWIERDZENIE
                       </span>
@@ -457,8 +638,8 @@ export default function SystemProcess() {
 
                     {widgetStep < 3 ? (
                       <div className={styles.bbTwoCol}>
-                        {/* Left Main Column */}
-                        <div className={styles.bbMainCol}>
+                        {/* Left Main Column with smooth step transition */}
+                        <div key={`bb-step-${widgetStep}`} className={`${styles.bbMainCol} ${styles.stepSlideIn}`}>
                           {widgetStep === 1 && (
                             <div className={styles.bbCard}>
                               <div className={styles.bbRoomHead}>
@@ -471,20 +652,20 @@ export default function SystemProcess() {
 
                               <div className={styles.bbExtras}>
                                 <span className={styles.bbSectionLabel}>USŁUGI DODATKOWE</span>
-                                <label className={styles.bbCheckboxRow}>
+                                <label className={`${styles.bbCheckboxRow} ${addBalia ? styles.bbCheckboxActive : ''}`}>
                                   <input
                                     type="checkbox"
                                     checked={addBalia}
-                                    onChange={(e) => setAddBalia(e.target.checked)}
+                                    onChange={handleManualAddon(setAddBalia)}
                                   />
                                   <span>Balia ogrodowa na wieczór</span>
                                   <strong>+150 PLN</strong>
                                 </label>
-                                <label className={styles.bbCheckboxRow}>
+                                <label className={`${styles.bbCheckboxRow} ${addBreakfast ? styles.bbCheckboxActive : ''}`}>
                                   <input
                                     type="checkbox"
                                     checked={addBreakfast}
-                                    onChange={(e) => setAddBreakfast(e.target.checked)}
+                                    onChange={handleManualAddon(setAddBreakfast)}
                                   />
                                   <span>Kosz śniadaniowy (3 poranki)</span>
                                   <strong>+180 PLN</strong>
@@ -505,7 +686,11 @@ export default function SystemProcess() {
                                   <button
                                     key={m.id}
                                     type="button"
-                                    onClick={() => setPayMethod(m.id)}
+                                    onClick={() => {
+                                      setAutoDemo(false);
+                                      setPayMethod(m.id);
+                                      setPriceFlashKey((k) => k + 1);
+                                    }}
                                     className={`${styles.bbChoiceBtn} ${payMethod === m.id ? styles.bbChoiceActive : ''}`}
                                   >
                                     <span className={styles.bbRadioDot} />
@@ -518,14 +703,22 @@ export default function SystemProcess() {
                                 <div className={styles.bbPaySplit}>
                                   <button
                                     type="button"
-                                    onClick={() => setPaymentOption('deposit')}
+                                    onClick={() => {
+                                      setAutoDemo(false);
+                                      setPaymentOption('deposit');
+                                      setPriceFlashKey((k) => k + 1);
+                                    }}
                                     className={`${styles.bbSplitBtn} ${paymentOption === 'deposit' ? styles.bbSplitActive : ''}`}
                                   >
                                     Zadatek 30% ({depositPrice.toLocaleString('pl-PL')} PLN)
                                   </button>
                                   <button
                                     type="button"
-                                    onClick={() => setPaymentOption('full')}
+                                    onClick={() => {
+                                      setAutoDemo(false);
+                                      setPaymentOption('full');
+                                      setPriceFlashKey((k) => k + 1);
+                                    }}
                                     className={`${styles.bbSplitBtn} ${paymentOption === 'full' ? styles.bbSplitActive : ''}`}
                                   >
                                     Całość ({totalWidgetPrice.toLocaleString('pl-PL')} PLN)
@@ -536,7 +729,7 @@ export default function SystemProcess() {
                           )}
                         </div>
 
-                        {/* Right StickySidebar (faithful to StickySidebar.tsx) */}
+                        {/* Right StickySidebar with live tweened total + subtle flash */}
                         <aside className={styles.bbSidebar}>
                           <div className={styles.bbSidebarHead}>
                             Podsumowanie rezerwacji
@@ -552,22 +745,25 @@ export default function SystemProcess() {
                               <div><span>Liczba nocy:</span><strong>3</strong></div>
                               <div><span>Liczba gości:</span><strong>2 dor., 2 dz.</strong></div>
                             </div>
-                            <div className={styles.bbSideTotals}>
+                            <div
+                              key={`tot-${priceFlashKey}`}
+                              className={`${styles.bbSideTotals} ${priceFlashKey > 0 ? styles.priceRowFlash : ''}`}
+                            >
                               <div>
                                 <span>Suma całkowita:</span>
-                                <strong>{totalWidgetPrice.toLocaleString('pl-PL')} PLN</strong>
+                                <strong>{animatedTotal.toLocaleString('pl-PL')} PLN</strong>
                               </div>
                               {widgetStep === 2 && (
                                 <div className={styles.bbSideDue}>
                                   <span>Do zapłaty teraz:</span>
-                                  <strong>{amountDueNow.toLocaleString('pl-PL')} PLN</strong>
+                                  <strong>{animatedDueNow.toLocaleString('pl-PL')} PLN</strong>
                                 </div>
                               )}
                             </div>
                             <button
                               type="button"
                               className={styles.bbPrimaryBtn}
-                              onClick={() => setWidgetStep(widgetStep === 1 ? 2 : 3)}
+                              onClick={() => handleManualStep(widgetStep === 1 ? 2 : 3)}
                             >
                               {sidebarCtaLabel()}
                             </button>
@@ -575,8 +771,10 @@ export default function SystemProcess() {
                         </aside>
                       </div>
                     ) : (
-                      <div className={styles.bbConfirmCard}>
-                        <CheckCircle2 size={30} color="#248E4E" />
+                      <div key="bb-confirm" className={`${styles.bbConfirmCard} ${styles.stepSlideIn}`}>
+                        <span className={styles.confirmCheckWrap}>
+                          <CheckCircle2 size={32} color="#248E4E" />
+                        </span>
                         <h4>Rezerwacja potwierdzona</h4>
                         <p>
                           Numer rezerwacji: <strong>#BS-8421</strong> · PIN gościa: <strong>4918</strong>
@@ -588,7 +786,7 @@ export default function SystemProcess() {
                         <button
                           type="button"
                           className={styles.tryBtnSmall}
-                          onClick={() => setWidgetStep(1)}
+                          onClick={() => handleManualStep(1)}
                         >
                           Wróć do kroku 1
                         </button>
@@ -619,12 +817,12 @@ export default function SystemProcess() {
                 <button
                   type="button"
                   className={styles.tryBtn}
-                  onClick={() => setCheckinCompleted((v) => !v)}
+                  onClick={() => handleManualCheckin(!checkinCompleted)}
                 >
                   <KeyRound size={15} />
                   {checkinCompleted
                     ? 'Pokaż ekran formularza'
-                    : 'Pokaż ekran po zameldowaniu'}
+                    : 'Zatwierdź kartę i zobacz kod'}
                 </button>
               </div>
 
@@ -641,7 +839,7 @@ export default function SystemProcess() {
                     </div>
 
                     {!checkinCompleted ? (
-                      <div className={styles.guestCheckinBody}>
+                      <div key="gc-form" className={`${styles.guestCheckinBody} ${styles.stepSlideIn}`}>
                         <div className={styles.gcField}>
                           <span>Imię i nazwisko</span>
                           <strong>Anna Nowak</strong>
@@ -657,25 +855,25 @@ export default function SystemProcess() {
                         <button
                           type="button"
                           className={styles.bbPrimaryBtn}
-                          onClick={() => setCheckinCompleted(true)}
+                          onClick={() => handleManualCheckin(true)}
                         >
                           Zatwierdź kartę meldunkową
                         </button>
                       </div>
                     ) : (
-                      <div className={styles.guestCheckinBody}>
-                        <div className={styles.gcSuccessBanner}>
+                      <div key="gc-unlocked" className={styles.guestCheckinBody}>
+                        <div className={`${styles.gcSuccessBanner} ${styles.stagger1}`}>
                           <CheckCircle2 size={16} />
                           <span>Zameldowanie zakończone</span>
                         </div>
-                        <div className={styles.gcInfoRow}>
+                        <div className={`${styles.gcInfoRow} ${styles.stagger2}`}>
                           <KeyRound size={16} />
                           <div>
                             <span>Kod do skrytki / zamka · Domek #1</span>
                             <strong className={styles.monoCode}>4829#</strong>
                           </div>
                         </div>
-                        <div className={styles.gcInfoRow}>
+                        <div className={`${styles.gcInfoRow} ${styles.stagger3}`}>
                           <Wifi size={16} />
                           <div>
                             <span>Sieć Wi-Fi</span>
@@ -693,7 +891,12 @@ export default function SystemProcess() {
                       <span className={styles.obsSyncText}>14 sie 2026</span>
                     </div>
                     <div className={styles.obsArrivalsList}>
-                      <div className={styles.obsArrivalItem}>
+                      <div
+                        key={`arr-${checkinPulseKey}`}
+                        className={`${styles.obsArrivalItem} ${
+                          checkinPulseKey > 0 ? styles.obsArrivalFlash : ''
+                        }`}
+                      >
                         <div>
                           <strong>Domek #1 · Anna Nowak</strong>
                           <span>16:30 · 4 os. · #BS-8421</span>
@@ -742,7 +945,7 @@ export default function SystemProcess() {
                 <button
                   type="button"
                   className={`${styles.tryBtn} ${dynamicBoostOn ? styles.tryBtnActive : ''}`}
-                  onClick={() => setDynamicBoostOn((v) => !v)}
+                  onClick={handleManualDynamic}
                 >
                   <Zap size={15} />
                   {dynamicBoostOn
@@ -766,7 +969,7 @@ export default function SystemProcess() {
                       <button
                         key={ch.id}
                         type="button"
-                        onClick={() => setSelectedChannel(ch.id)}
+                        onClick={() => handleManualChannel(ch.id)}
                         className={`${styles.obsChannelBtn} ${selectedChannel === ch.id ? styles.obsChannelActive : ''}`}
                       >
                         {ch.label}
@@ -776,14 +979,17 @@ export default function SystemProcess() {
                   </div>
 
                   <div className={styles.obsRateGrid}>
-                    {baseRates.map((item) => {
+                    {baseRates.map((item, idx) => {
                       const boosted = dynamicBoostOn && item.occ >= 80;
                       const afterDynamic = boosted ? Math.round(item.base * 1.2) : item.base;
                       const finalPrice = Math.round(afterDynamic * (1 + currentChannel.markup / 100));
                       return (
                         <div
-                          key={item.day}
-                          className={`${styles.obsRateCell} ${boosted ? styles.obsRateBoosted : ''}`}
+                          key={`${item.day}-${pricingWaveKey}`}
+                          style={{ animationDelay: `${idx * 65}ms` }}
+                          className={`${styles.obsRateCell} ${boosted ? styles.obsRateBoosted : ''} ${
+                            pricingWaveKey > 0 ? styles.obsRateWave : ''
+                          }`}
                         >
                           <span className={styles.obsRateDay}>{item.day}</span>
                           <strong className={styles.obsRatePrice}>{finalPrice} zł</strong>
