@@ -65,11 +65,14 @@ jobs:
           gh pr merge "$PR_NUMBER" --squash --delete-branch
 
       - name: Trigger Coolify deploy webhook (optional secret)
-        if: ${{ secrets.COOLIFY_DEPLOY_WEBHOOK_URL != '' }}
         env:
           WEBHOOK_URL: ${{ secrets.COOLIFY_DEPLOY_WEBHOOK_URL }}
           API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
         run: |
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "COOLIFY_DEPLOY_WEBHOOK_URL secret not set; relying on Coolify GitHub auto-deploy."
+            exit 0
+          fi
           if [ -n "$API_TOKEN" ]; then
             curl -fsSL -X POST -H "Authorization: Bearer $API_TOKEN" "$WEBHOOK_URL"
           else
