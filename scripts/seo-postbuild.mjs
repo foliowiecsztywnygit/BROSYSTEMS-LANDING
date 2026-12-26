@@ -255,6 +255,7 @@ function buildPageHtml(template, {
 
   // Inject prerendered semantic HTML inside #root for instant crawlability (React createRoot replaces cleanly)
   if (rootHtml) {
+    html = html.replace(/<noscript>[\s\S]*?<\/noscript>\s*/, '');
     html = html.replace('<div id="root"></div>', `<div id="root">${rootHtml}</div>`);
   }
 
