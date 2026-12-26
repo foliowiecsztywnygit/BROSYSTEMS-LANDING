@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog BroSystems — Rezerwacje bezpośrednie i SEO dla obiektów noclegowych</title>
+    <link>https://brosystems.pl/blog</link>
+    <atom:link href="https://brosystems.pl/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Praktyczne poradniki dla właścicieli pensjonatów, willi, domków i apartamentów o rezerwacjach bezpośrednich, synchronizacji portali i SEO.</description>
+    <language>pl-PL</language>
+    <item>
+      <title>Hotres — co to jest, jak działa i czy warto wdrożyć go na stronie noclegu?</title>
+      <link>https://brosystems.pl/blog/booking-hotres-co-to-jest</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/booking-hotres-co-to-jest</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Automatyzacja i rezerwacje</category>
+      <description>Hotres to jeden z popularnych polskich systemów rezerwacyjnych (booking engine + channel manager). Zobacz, jak działa z Booking.com i jak wypada w praktyce.</description>
+    </item>
+    <item>
+      <title>Google Free Booking Links — jak podpiąć własną stronę noclegową do Map Google bez prowizji</title>
+      <link>https://brosystems.pl/blog/google-free-booking-links-pensjonat-map-google</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-free-booking-links-pensjonat-map-google</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Porównujemy dwa sposoby zdobywania rezerwacji z Google: przez OTA i przez własną stronę z Free Booking Links. Zobacz, jak wdrożyć linki rezerwacyjne bez prowizji.</description>
+    </item>
+    <item>
+      <title>Jak zaprojektować kartę pokoju lub domku na stronie WWW, żeby gość rezerwował bez 10 telefonów z pytaniami</title>
+      <link>https://brosystems.pl/blog/karta-pokoju-domku-strona-www-checklista</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/karta-pokoju-domku-strona-www-checklista</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Porady biznesowe</category>
+      <description>Brak jasnych opisów pokoi generuje nawet 10 dodatkowych telefonów tygodniowo. Sprawdź, jak zaprojektować kartę pokoju lub domku, by gość rezerwował od razu.</description>
+    </item>
+    <item>
+      <title>Jak zamienić jednorazowego gościa z Bookingu w powracającego klienta bezpośredniego (zgodnie z RODO)</title>
+      <link>https://brosystems.pl/blog/baza-stalych-gosci-pensjonat-rodo-email-sms</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/baza-stalych-gosci-pensjonat-rodo-email-sms</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Spamowanie adresów z Bookingu to ryzyko RODO. Zobacz, jak legalnie zbierać zgody i budować bazę powracających gości w pensjonacie przez e-mail i SMS.</description>
+    </item>
+    <item>
+      <title>Zadatek czy zaliczka, anulacje i brak 14-dniowego zwrotu — jak przygotować regulamin rezerwacji online</title>
+      <link>https://brosystems.pl/blog/zadatek-zaliczka-anulacja-regulamin-noclegi</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/zadatek-zaliczka-anulacja-regulamin-noclegi</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Prawo i formalności</category>
+      <description>Praktycznie wyjaśniamy, jak stosować zadatek lub zaliczkę, skonstruować politykę anulacji i legalnie pobierać opłaty miejscowe w rezerwacjach online.</description>
+    </item>
+    <item>
+      <title>Kreator (Wix), WordPress czy lekka strona dedykowana — co wybrać dla obiektu noclegowego?</title>
+      <link>https://brosystems.pl/blog/wordpress-vs-dedykowana-strona-pensjonat</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/wordpress-vs-dedykowana-strona-pensjonat</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Technologia</category>
+      <description>Wix, WordPress czy dedykowana strona? Porównanie pod kątem SEO lokalnego, Core Web Vitals, bezpieczeństwa i kosztów utrzymania dla właścicieli noclegów.</description>
+    </item>
+    <item>
+      <title>Vouchery pobytowe online na stronie obiektu — jak sprzedawać pobyty prezentowe i poprawić płynność poza sezonem</title>
+      <link>https://brosystems.pl/blog/vouchery-pobytowe-online-wdrozenie</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/vouchery-pobytowe-online-wdrozenie</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Zarabianie na wynajmie</category>
+      <description>Dowiedz się, jak wdrożyć automatyczną sprzedaż voucherów pobytowych na stronie noclegu. Praktyczne wskazówki, podatki, kalkulacja i integracje.</description>
+    </item>
+    <item>
+      <title>Współpraca lokalna vs pośrednicy online — co naprawdę się opłaca w 2026</title>
+      <link>https://brosystems.pl/blog/wspolpraca-lokalna-vs-posrednicy-oplaca-sie-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/wspolpraca-lokalna-vs-posrednicy-oplaca-sie-2026</guid>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Zarabianie na wynajmie</category>
+      <description>Stoisz przed dylematem: inwestować w relacje z sąsiadami czy zdać się na Booking? Twarde liczby i konkretne przykłady pokazują, komu i kiedy lokalna sieć przynosi najwięcej zysku.</description>
+    </item>
+    <item>
+      <title>Jak Wojtek z Zakopanego zbudował sieć partnerów i zwiększył zyski poza sezonem</title>
+      <link>https://brosystems.pl/blog/case-study-siec-partnerow-noclegi-zakopane</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/case-study-siec-partnerow-noclegi-zakopane</guid>
+      <pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Zarabianie na wynajmie</category>
+      <description>Wojtek z Zakopanego pokazuje, jak sieć lokalnych partnerów (wypożyczalnie, przewodnicy, restauracje) podniosła przychody jego pensjonatu, minimalizując pustostany w martwym sezonie.</description>
+    </item>
+    <item>
+      <title>Kompletny przewodnik po self check-in i zamkach kodowych w polskim pensjonacie</title>
+      <link>https://brosystems.pl/blog/self-check-in-zamki-kodowe-pensjonat-poradnik</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/self-check-in-zamki-kodowe-pensjonat-poradnik</guid>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Technologia</category>
+      <description>Jesień w branży noclegowej to najlepszy moment, by wdrożyć self check-in i zamki kodowe. Policzyłem, jakie konkretnie oszczędności, wygodę i bezpieczeństwo daje taka inwestycja w realiach 2026.</description>
+    </item>
+    <item>
+      <title>Od zeszytu do lokalnej sieci partnerów: jak zmieniła się turystyka górska</title>
+      <link>https://brosystems.pl/blog/od-zeszytu-do-sieci-partnerow-turystyka-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/od-zeszytu-do-sieci-partnerow-turystyka-2026</guid>
+      <pubDate>Sun, 22 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Zarabianie na wynajmie</category>
+      <description>Pokażę Ci, jak pensjonaty na Podhalu budują lokalne sieci współpracy i ile realnie zarabiają na partnerstwach w turystyce. Dane i liczby, zero lania wody.</description>
+    </item>
+    <item>
+      <title>Rozmowa z Janem: Partnerzy lokalni to konkretne zyski dla pensjonatu</title>
+      <link>https://brosystems.pl/blog/wspolpraca-lokalna-partnerzy-zyski-pensjonat</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/wspolpraca-lokalna-partnerzy-zyski-pensjonat</guid>
+      <pubDate>Sat, 21 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Praktyczna rozmowa z właścicielem pensjonatu z Podhala o tym, jak konkretne partnerstwa z lokalnymi firmami mogą wygenerować realny zysk i przewagę nad Bookingiem.</description>
+    </item>
+    <item>
+      <title>Policz sam: Podhale vs Beskidy – twarde liczby, realne strategie 2026</title>
+      <link>https://brosystems.pl/blog/podhale-beskidy-noclegi-kalkulacja-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/podhale-beskidy-noclegi-kalkulacja-2026</guid>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Zarabianie na wynajmie</category>
+      <description>Podhale i Beskidy to różne rynki noclegowe. Pokazuję na liczbach, która strategia daje większy zysk w martwym sezonie, przed zimą i na Sylwestra.</description>
+    </item>
+    <item>
+      <title>7 błędów w podatkach od najmu krótkoterminowego, które kosztują właścicieli pensjonatów tysiące złotych</title>
+      <link>https://brosystems.pl/blog/bledy-podatki-najem-krotkoterminowy-pensjonat-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/bledy-podatki-najem-krotkoterminowy-pensjonat-2026</guid>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Prawo i formalności</category>
+      <description>7 kosztownych błędów podatkowych w najmie krótkoterminowym. Konkretne liczby, realne przykłady i praktyczne rady dla pensjonatów na Podhalu i w całej Polsce.</description>
+    </item>
+    <item>
+      <title>Sezon zimowy za 30 dni — plan działania na trudnych gości, reklamacje i zniszczenia</title>
+      <link>https://brosystems.pl/blog/sezon-zimowy-trudni-goscie-reklamacje-zniszczenia</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/sezon-zimowy-trudni-goscie-reklamacje-zniszczenia</guid>
+      <pubDate>Wed, 18 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Sezon i strategia</category>
+      <description>Zimowy sezon startuje za 30 dni. Zobacz, jak już teraz przygotować się na najtrudniejszych gości, obsługę reklamacji i minimalizację strat po zniszczeniach.</description>
+    </item>
+    <item>
+      <title>Nowe trendy w turystyce górskiej — workation, digital nomads, slow travel zmieniają rynek noclegowy</title>
+      <link>https://brosystems.pl/blog/trendy-workation-digital-nomad-slow-travel-gory-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/trendy-workation-digital-nomad-slow-travel-gory-2026</guid>
+      <pubDate>Tue, 17 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Zarabianie na wynajmie</category>
+      <description>Odkryj, jak workation, digital nomads i slow travel zmieniają sezonowość w Tatrach. Zobacz aktualne kalkulacje, scenariusze i konkretne prognozy na 2027.</description>
+    </item>
+    <item>
+      <title>Dane nie kłamią: Trudni goście i reklamacje w zimowych noclegach</title>
+      <link>https://brosystems.pl/blog/trudni-goscie-hotel-reklamacje-pensjonat-analiza-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/trudni-goscie-hotel-reklamacje-pensjonat-analiza-2026</guid>
+      <pubDate>Tue, 17 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Zarabianie na wynajmie</category>
+      <description>Reklamacje, zniszczenia i późne wyjazdy to realne koszty pensjonatu — pokazujemy konkretne liczby i gotowe rozwiązania, które warto wdrożyć jeszcze przed sezonem.</description>
+    </item>
+    <item>
+      <title>Google Moja Firma w noclegach — 9 pytań, które zadaje każdy właściciel</title>
+      <link>https://brosystems.pl/blog/google-moja-firma-noclegi-faq-strategia-podhale-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-moja-firma-noclegi-faq-strategia-podhale-2026</guid>
+      <pubDate>Mon, 16 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Google Moja Firma generuje nawet 60% zapytań od gości noclegowych na Podhalu. Sprawdź, jak ustawić dane, zdjęcia i opinie, żeby nie oddawać rezerwacji portalom pośredniczącym.</description>
+    </item>
+    <item>
+      <title>Checklist: Google Moja Firma dla noclegów — 11 punktów na zimę</title>
+      <link>https://brosystems.pl/blog/checklist-google-moja-firma-noclegi-zdjecia-opinie</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/checklist-google-moja-firma-noclegi-zdjecia-opinie</guid>
+      <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Martwy sezon to szansa – 11 działań w Google Moja Firma, które przekładają się na realny zysk przed zimą. Twarde dane, zdjęcia, opinie i prawdziwe liczby. Sprawdź, ile naprawdę tracisz bez kompletnej wizytówki.</description>
+    </item>
+    <item>
+      <title>Google Moja Firma vs tradycyjna strona WWW — co daje więcej rezerwacji w 2026</title>
+      <link>https://brosystems.pl/blog/google-moja-firma-vs-strona-www-noclegi-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-moja-firma-vs-strona-www-noclegi-2026</guid>
+      <pubDate>Sat, 14 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Porównanie Google Moja Firma i własnej strony WWW dla hoteli i pensjonatów. Konkretne przykłady, koszty i sposób na zwiększenie rezerwacji bez prowizji.</description>
+    </item>
+    <item>
+      <title>Jak Katarzyna z Zakopanego wyprzedziła Booking dzięki Google Moja Firma</title>
+      <link>https://brosystems.pl/blog/google-moja-firma-pensjonat-zdjecia-opinie-przyklad-zakopane</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-moja-firma-pensjonat-zdjecia-opinie-przyklad-zakopane</guid>
+      <pubDate>Fri, 13 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Katarzyna z Zakopanego pokazuje, jak w 30 dni zbudować widoczność w Google Moja Firma, rozkręcić rezerwacje zimą i zredukować prowizje dla Booking. Pełna kalkulacja i konkretne porady.</description>
+    </item>
+    <item>
+      <title>Jak zbudować skuteczną wizytówkę Google dla obiektu noclegowego — praktyczny poradnik krok po kroku</title>
+      <link>https://brosystems.pl/blog/wizytowka-google-moja-firma-hotel-noclegi-krok-po-kroku</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/wizytowka-google-moja-firma-hotel-noclegi-krok-po-kroku</guid>
+      <pubDate>Thu, 12 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Praktyczny przewodnik dla właścicieli noclegów: jak uzupełnić wizytówkę Google, dodać zdjęcia i zdobywać opinie. Kalkulacje, twarde dane i gotowe rozwiązania na sezon.</description>
+    </item>
+    <item>
+      <title>Google Moja Firma w praktyce — 5 narzędzi, które zwiększą Twoje rezerwacje przed sezonem</title>
+      <link>https://brosystems.pl/blog/google-moja-firma-noclegi-zdjecia-opinie</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-moja-firma-noclegi-zdjecia-opinie</guid>
+      <pubDate>Wed, 11 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Praktyczny przewodnik po Google Moja Firma dla noclegów. Wybierz właściwe narzędzia, wpisz to, co przyciąga gości i zobacz realne przykłady kalkulacji zysków.</description>
+    </item>
+    <item>
+      <title>Google Moja Firma 2016 vs 2026 — jak zmienił się marketing noclegów na Podhalu</title>
+      <link>https://brosystems.pl/blog/google-moja-firma-noclegi-zakopane-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-moja-firma-noclegi-zakopane-2026</guid>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Google Moja Firma to dziś serce walki o gościa w Podhalu. Pokażę Ci, co wpisać, jakie zdjęcia wybrać i ile można na tym realnie zarobić — konkretne liczby i scenariusze.</description>
+    </item>
+    <item>
+      <title>Rozmowa z Beatą: Kalendarz na stronie pensjonatu daje spokój i realne oszczędności</title>
+      <link>https://brosystems.pl/blog/kalendarz-rezerwacji-na-stronie-pensjonat-oszczednosci</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/kalendarz-rezerwacji-na-stronie-pensjonat-oszczednosci</guid>
+      <pubDate>Mon, 09 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Technologia</category>
+      <description>Kalendarz rezerwacji na stronie potrafi zmniejszyć liczbę telefonów nawet o 60%. Jak to działa w praktyce? Czy naprawdę opłaca się inwestować poza sezonem? Dane, kalkulacje, konkrety – rozmowa z właścicielką pensjonatu na Podhalu.</description>
+    </item>
+    <item>
+      <title>Policz sam: ile zarabia Twoja wizytówka Google przed sezonem zimowym</title>
+      <link>https://brosystems.pl/blog/google-moja-firma-noclegi-kalkulacja-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-moja-firma-noclegi-kalkulacja-2026</guid>
+      <pubDate>Sun, 08 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Wizytówka Google decyduje, kto podniesie telefon przed sezonem. Konkretne kwoty, 3 warianty kalkulacji — zobacz, ile zyskujesz przy dobrym profilu Google Moja Firma.</description>
+    </item>
+    <item>
+      <title>7 błędów w Google Moja Firma, które drenują budżet pensjonatu</title>
+      <link>https://brosystems.pl/blog/bledy-google-moja-firma-noclegi-hotel-zdjecia-opinie</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/bledy-google-moja-firma-noclegi-hotel-zdjecia-opinie</guid>
+      <pubDate>Sat, 07 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Google Moja Firma dla hoteli i pensjonatów decyduje o rezerwacjach zimą. Sprawdź, jakie błędy kosztują właścicieli Podhala i Szczyrku tysiące złotych rocznie.</description>
+    </item>
+    <item>
+      <title>Google Moja Firma przed sezonem zimowym — co, jak, kiedy i za ile?</title>
+      <link>https://brosystems.pl/blog/google-moja-firma-hotel-zakopane-listopad-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-moja-firma-hotel-zakopane-listopad-2026</guid>
+      <pubDate>Fri, 06 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>To ostatni spokojny miesiąc przed lawiną rezerwacji. Sprawdź, jak przyciągnąć gości i zatrzymać pieniądze u siebie dzięki wizytówce Google Moja Firma.</description>
+    </item>
+    <item>
+      <title>Dane nie kłamią: Google Moja Firma przejmuje ruch gości — realne liczby i strategie 2026</title>
+      <link>https://brosystems.pl/blog/google-moja-firma-noclegi-analiza-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-moja-firma-noclegi-analiza-2026</guid>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Google Moja Firma staje się źródłem rezerwacji dla noclegów na Podhalu i w Szczyrku. Sprawdź dane, dobre praktyki i realne zyski do wzięcia przed sezonem zimowym.</description>
+    </item>
+    <item>
+      <title>Google Moja Firma dla noclegów — 10 pytań które zadaje każdy właściciel obiektu</title>
+      <link>https://brosystems.pl/blog/google-moja-firma-noclegi-faq-2026</link>
+      <guid isPermaLink="true">https://brosystems.pl/blog/google-moja-firma-noclegi-faq-2026</guid>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Marketing obiektów</category>
+      <description>Jesień to najlepszy moment, by dopracować wizytówkę Google. Sprawdź, co konkretnego wpisać, jak dodać zdjęcia, zebrać opinie i przekuć to w rezerwacje zimą.</description>
+    </item>
+  </channel>
+</rss>

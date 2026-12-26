@@ -40,7 +40,7 @@ export default [
     },
   },
   {
-    files: ['vite.config.js', 'postcss.config.js', 'tailwind.config.js', '*.mjs'],
+    files: ['vite.config.js', 'postcss.config.js', 'tailwind.config.js', '**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

@@ -29,6 +29,8 @@ const Footer = () => {
               <li><Link to="/#podglad-strony">Podgląd na Twojej stronie</Link></li>
               <li><Link to="/#portfolio">Case Study i realizacje</Link></li>
               <li><Link to="/oferta">Oferta i wycena</Link></li>
+              <li><Link to="/strony-dla-pensjonatow">Strony dla pensjonatów</Link></li>
+              <li><Link to="/strony-dla-apartamentow">Strony dla apartamentów</Link></li>
               <li><Link to="/blog">Blog dla właścicieli</Link></li>
             </ul>
           </div>

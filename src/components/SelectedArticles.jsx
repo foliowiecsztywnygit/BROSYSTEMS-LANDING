@@ -4,18 +4,23 @@ import SectionSubtitle from './ui/SectionSubtitle';
 import styles from './SelectedArticles.module.css';
 
 const SelectedArticles = () => {
-  // We take the first 3 articles for the home page
-  const selectedPosts = getBlogPosts().slice(0, 3);
+  const allPosts = getBlogPosts();
+  const selectedPosts = allPosts.slice(0, 3);
 
   return (
     <section className={styles.section}>
       <div className={`container ${styles.container}`}>
-        <div className={styles.header}>
-          <SectionSubtitle>Baza Wiedzy</SectionSubtitle>
-          <h2 className="heading-md">Wybrane artykuły z bloga</h2>
-          <p className={styles.lead}>
-            Sprawdź wskazówki dotyczące stron dla obiektów noclegowych i automatyzacji rezerwacji.
-          </p>
+        <div className={styles.headerRow}>
+          <div className={styles.header}>
+            <SectionSubtitle>Baza Wiedzy</SectionSubtitle>
+            <h2 className="heading-md">Wybrane artykuły z bloga</h2>
+            <p className={styles.lead}>
+              Sprawdź wskazówki dotyczące stron dla obiektów noclegowych i automatyzacji rezerwacji.
+            </p>
+          </div>
+          <Link to="/blog" className={styles.allArticlesLink}>
+            Wszystkie artykuły ({allPosts.length}) →
+          </Link>
         </div>
 
         <div className={styles.scrollWrapper}>

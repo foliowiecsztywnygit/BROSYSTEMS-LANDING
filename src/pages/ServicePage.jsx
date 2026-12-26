@@ -16,12 +16,40 @@ const ServicePage = ({ pageKey }) => {
     return null;
   }
 
+  const canonicalUrl = `https://brosystems.pl${page.path}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: page.title,
+        description: page.metaDescription,
+        provider: { '@id': 'https://brosystems.pl/#organization' },
+        areaServed: ['Zakopane', 'Podhale', 'Szczyrk', 'Polska'],
+        url: canonicalUrl,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Strona Główna', item: 'https://brosystems.pl/' },
+          { '@type': 'ListItem', position: 2, name: 'Oferta', item: 'https://brosystems.pl/oferta' },
+          { '@type': 'ListItem', position: 3, name: page.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
       <Helmet>
         <title>{page.metaTitle}</title>
         <meta name="description" content={page.metaDescription} />
-        <link rel="canonical" href={`https://brosystems.pl${page.path}`} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={page.metaTitle} />
+        <meta property="og:description" content={page.metaDescription} />
+        <meta property="og:url" content={canonicalUrl} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
       <TopBar />
       <Navbar />

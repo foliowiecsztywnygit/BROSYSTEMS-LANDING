@@ -5,7 +5,7 @@ const Breadcrumbs = ({ paths }) => {
   if (!paths || paths.length === 0) return null;
 
   return (
-    <nav aria-label="breadcrumb" className={`container ${styles.breadcrumbs}`}>
+    <nav aria-label="breadcrumb" className={styles.breadcrumbs}>
       <ol className={styles.list}>
         {paths.map((path, index) => {
           const isLast = index === paths.length - 1;

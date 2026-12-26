@@ -1,17 +1,18 @@
 ---
-title: "Booking okrada Cię w biały dzień! Ile tysięcy złotych tracisz przez brak własnego systemu?"
-metaTitle: "Booking okrada Cię w biały dzień! Ile tracisz bez swojego systemu?"
-metaDescription: "Zastanawiasz się, co to jest Hotres i jak działa? Zobacz, jak ten polski booking engine pomaga odzyskać rezerwacje i uniezależnić się od wielkich portali."
+title: "Hotres — co to jest, jak działa i czy warto wdrożyć go na stronie noclegu?"
+metaTitle: "Hotres — co to jest, jak działa i ile kosztuje? | BroSystems"
+metaDescription: "Sprawdź, co to jest Hotres, jak działa integracja z Booking.com i Airbnb oraz kiedy lepiej wybrać własny system rezerwacji bez prowizji."
 slug: "booking-hotres-co-to-jest"
 category: "Automatyzacja i rezerwacje"
-readTime: "6 min"
-updatedAt: "12 sierpnia 2026"
-excerpt: "Hotres to jeden z najpopularniejszych polskich systemów rezerwacyjnych. Sprawdź, dlaczego pensjonaty i apartamenty masowo z niego korzystają."
+readTime: "4 min"
+date: "2026-12-26"
+updatedAt: "26 grudnia 2026"
+excerpt: "Hotres to jeden z popularnych polskich systemów rezerwacyjnych (booking engine + channel manager). Zobacz, jak działa z Booking.com i jak wypada w praktyce."
 relatedSlugs: ["booking-engine-dla-domkow-i-apartamentow-jaki-wybrac","system-rezerwacji-dla-domkow-w-tatrach-jak-automatycznie-przyjmowac-zadatki"]
-ctaTitle: "Wdróż Hotres na swojej nowej stronie"
-ctaDescription: "Zbuduję dla Ciebie nowoczesną witrynę od razu z wbudowanym systemem Hotres, dzięki czemu odzyskasz prowizje z OTA. Start za 0 zł."
-ctaLabel: "Sprawdź wdrożenia Hotres"
-ctaHref: "/wdrozenia-hotres"
+ctaTitle: "Chcesz system rezerwacji bez prowizji od 130 zł/msc?"
+ctaDescription: "Sprawdź autorski system BroSystems z kalendarzem zsynchronizowanym z Booking.com i Airbnb, płatnościami BLIK i kartą meldunkową online."
+ctaLabel: "Poznaj ofertę BroSystems"
+ctaHref: "/oferta"
 ---
 
 Wpisując w Google hasło "booking hotres co to", prawdopodobnie szukasz alternatywy dla gigantów prowizyjnych lub sposobu na opanowanie chaosu w rezerwacjach. Hotres to polski, sprawdzony system, który zdejmuje z właścicieli obiektów noclegowych mnóstwo ręcznej pracy. Zobaczmy, dlaczego warto się nim zainteresować.
