@@ -1,0 +1,57 @@
+{
+	auto_https off
+}
+
+:3000 {
+	root * /srv
+	encode zstd gzip
+
+	# Canonical host: redirect www to apex domain (HTTP 301)
+	@www host www.brosystems.pl
+	redir @www https://brosystems.pl{uri} permanent
+
+	# Deprecated route redirects (HTTP 301)
+	redir /wdrozenia-hotres /oferta permanent
+	redir /blog/ /blog permanent
+
+	# Long-term caching for hashed Vite assets and media
+	@immutable path /assets/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	@media path *.webp *.png *.jpg *.jpeg *.svg *.ico *.woff2 *.mp4
+	header @media Cache-Control "public, max-age=604800"
+
+	# Homepage
+	@root path /
+	handle @root {
+		rewrite * /index.html
+		file_server
+	}
+
+	# Prerendered static HTML routes & static files (sitemap.xml, rss.xml, assets, /blog/<slug>.html, etc.)
+	@staticOrPrerender file {path}.html {path}
+	handle @staticOrPrerender {
+		try_files {path}.html {path}
+		file_server
+	}
+
+	# Client-side only routes (noindex / legal / utility)
+	@spaRoutes path /regulamin /polityka-prywatnosci /sukces /witaj
+	handle @spaRoutes {
+		rewrite * /index.html
+		file_server
+	}
+
+	# Real HTTP 404 for unknown URLs (prevents Soft 404 in Google Search Console)
+	handle {
+		error 404
+	}
+
+	handle_errors {
+		@404 expression `{err.status_code} == 404`
+		handle @404 {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}
